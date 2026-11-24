@@ -7,4 +7,5 @@ requests>=2.31,<3.0       # GitHub API calls, downloads
 websockets>=12,<14        # Python agent/server over WS
 pydantic>=2.6,<3.0        # JSON schemas for messages
 python-dotenv>=1.0,<2.0   # load GITHUB_TOKEN, etc. from .env
+numpy>=1.26,<3.0          # imported guide policies and TeamTitan lookahead
 

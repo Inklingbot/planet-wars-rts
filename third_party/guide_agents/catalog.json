@@ -1,0 +1,951 @@
+[
+  {
+    "label": "diego",
+    "repo": "Diego04062003/planet-wars-rts",
+    "commit": "aaad26eba22c97f6684bf360335ea1c5298dd249",
+    "path": "app/src/main/kotlin/tfm/DiegoGreedyAgent.kt",
+    "local": "third_party/guide_agents/Diego04062003/aaad26eb/app/src/main/kotlin/tfm/DiegoGreedyAgent.kt",
+    "sha256": "51096415e2b3c10c83d79e164287f425fc53e64f33a31ca30444e0b53aac0dad",
+    "url": "https://raw.githubusercontent.com/Diego04062003/planet-wars-rts/aaad26eba22c97f6684bf360335ea1c5298dd249/app/src/main/kotlin/tfm/DiegoGreedyAgent.kt",
+    "package": "games.planetwars.agents.imported.diego04062003.diego",
+    "classes": [
+      "games.planetwars.agents.imported.diego04062003.diego.DiegoGreedyAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/diego04062003/diego/DiegoGreedyAgent.kt"
+  },
+  {
+    "label": "python-titan",
+    "repo": "JonoVincent-PrOAI/adv-planet-wars-gnn",
+    "commit": "8ec8bcac33c466ef22f24a2498ac8ad545ae097f",
+    "path": "app/src/main/python/agents/team_titans_v3.py",
+    "local": "third_party/guide_agents/JonoVincent-PrOAI/8ec8bcac/app/src/main/python/agents/team_titans_v3.py",
+    "sha256": "251389e2f32756e6e4eec052483a33646f127805dbbd128fb57ea801890d23e3",
+    "url": "https://raw.githubusercontent.com/JonoVincent-PrOAI/adv-planet-wars-gnn/8ec8bcac33c466ef22f24a2498ac8ad545ae097f/app/src/main/python/agents/team_titans_v3.py",
+    "status": "integrated",
+    "module": "agents.imported.jonovincent_proai.team_titans_v3",
+    "integrated_path": "app/src/main/python/agents/imported/jonovincent_proai/team_titans_v3.py"
+  },
+  {
+    "label": "support",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/__init__.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/__init__.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.__init__",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/__init__.py"
+  },
+  {
+    "label": "kanika-agent",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/agent.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/agent.py",
+    "sha256": "629cdac035f6eab8e487eaac4ae0f19e2e30741b495645a7fed7fb4e84d4bd33",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/agent.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.agent",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/agent.py"
+  },
+  {
+    "label": "support",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/evaluation/__init__.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/evaluation/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/evaluation/__init__.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.evaluation.__init__",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/evaluation/__init__.py"
+  },
+  {
+    "label": "kanika-eval",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/evaluation/evaluator.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/evaluation/evaluator.py",
+    "sha256": "62d06ce275b444ea39ab0d45abffbc1176ae2b690f1dca75d1c4a2b68d25a1f9",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/evaluation/evaluator.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.evaluation.evaluator",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/evaluation/evaluator.py"
+  },
+  {
+    "label": "support",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/macro/__init__.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/macro/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/macro/__init__.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.macro.__init__",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/macro/__init__.py"
+  },
+  {
+    "label": "kanika-actions",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/macro/actions.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/macro/actions.py",
+    "sha256": "e9b4eddc9cfa61545e415bc1f93f0f7a3420b50a204569e4bb925a737add8764",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/macro/actions.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.macro.actions",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/macro/actions.py"
+  },
+  {
+    "label": "support",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/macro/generator.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/macro/generator.py",
+    "sha256": "5e16bdc1ba427a53602748519b53e15bfb9cbda55f8c5f79ca08e0049fe12f30",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/macro/generator.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.macro.generator",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/macro/generator.py"
+  },
+  {
+    "label": "kanika-opponent",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/opponent/predictor.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/opponent/predictor.py",
+    "sha256": "c057a52421e5c02dcd70172601a26b34865450e0301acf1f4ea8326db89b94a1",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/opponent/predictor.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.opponent.predictor",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/opponent/predictor.py"
+  },
+  {
+    "label": "support",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/rhea/__init__.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/rhea/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/rhea/__init__.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.rhea.__init__",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/rhea/__init__.py"
+  },
+  {
+    "label": "kanika-genome",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/rhea/genome.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/rhea/genome.py",
+    "sha256": "b4aac18e5add0636a6935e6877adbcd67a05e2268a80e7cf467cba3563dd2886",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/rhea/genome.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.rhea.genome",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/rhea/genome.py"
+  },
+  {
+    "label": "kanika-planner",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/rhea/planner.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/rhea/planner.py",
+    "sha256": "a38253451d553933e0e54ccf73f750d3cf9fe8f1160e75fac8c40790656980ee",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/rhea/planner.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.rhea.planner",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/rhea/planner.py"
+  },
+  {
+    "label": "kanika-rollout",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/rhea/rollout.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/rhea/rollout.py",
+    "sha256": "0be1c11156914a1a2813e567779c1c26eec3fbd68ee97670051f656cc6e6d6a2",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/rhea/rollout.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.rhea.rollout",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/rhea/rollout.py"
+  },
+  {
+    "label": "support",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/testing/__init__.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/testing/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/testing/__init__.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.testing.__init__",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/testing/__init__.py"
+  },
+  {
+    "label": "support",
+    "repo": "Kanika-Vashisht/planet-wars-rts",
+    "commit": "17ad830fd9bfdc5d159040bc676c8180e4a5ecb0",
+    "path": "app/src/main/python/rhea_agent/testing/test_match.py",
+    "local": "third_party/guide_agents/Kanika-Vashisht/17ad830f/app/src/main/python/rhea_agent/testing/test_match.py",
+    "sha256": "524778fa1007197887cdf66d17cf912b016ec55169f97e7d424986d0328bfa1b",
+    "url": "https://raw.githubusercontent.com/Kanika-Vashisht/planet-wars-rts/17ad830fd9bfdc5d159040bc676c8180e4a5ecb0/app/src/main/python/rhea_agent/testing/test_match.py",
+    "status": "integrated",
+    "module": "agents.imported.kanika.testing.test_match",
+    "integrated_path": "app/src/main/python/agents/imported/kanika/testing/test_match.py"
+  },
+  {
+    "label": "armada",
+    "repo": "Priwinn/planet-wars-rts",
+    "commit": "b5c8f0cf3125087320ec92eac2b319fc183f4f7a",
+    "path": "app/src/main/python/agents/GalacticArmada.py",
+    "local": "third_party/guide_agents/Priwinn/b5c8f0cf/app/src/main/python/agents/GalacticArmada.py",
+    "sha256": "589aec05eb7a5d269a11b183d37cde699f03d253027bbae4711057e375665825",
+    "url": "https://raw.githubusercontent.com/Priwinn/planet-wars-rts/b5c8f0cf3125087320ec92eac2b319fc183f4f7a/app/src/main/python/agents/GalacticArmada.py",
+    "status": "integrated",
+    "module": "agents.imported.priwinn.GalacticArmada",
+    "integrated_path": "app/src/main/python/agents/imported/priwinn/GalacticArmada.py"
+  },
+  {
+    "label": "aggressive",
+    "repo": "Priwinn/planet-wars-rts",
+    "commit": "b5c8f0cf3125087320ec92eac2b319fc183f4f7a",
+    "path": "app/src/main/python/agents/aggressive_greedy_heuristic_agent.py",
+    "local": "third_party/guide_agents/Priwinn/b5c8f0cf/app/src/main/python/agents/aggressive_greedy_heuristic_agent.py",
+    "sha256": "75c0c659469466226cf59cf8ac7c9e6d62afddb6615e96ebc65a8b777b576d1f",
+    "url": "https://raw.githubusercontent.com/Priwinn/planet-wars-rts/b5c8f0cf3125087320ec92eac2b319fc183f4f7a/app/src/main/python/agents/aggressive_greedy_heuristic_agent.py",
+    "status": "integrated",
+    "module": "agents.imported.priwinn.aggressive_greedy_heuristic_agent",
+    "integrated_path": "app/src/main/python/agents/imported/priwinn/aggressive_greedy_heuristic_agent.py"
+  },
+  {
+    "label": "policies",
+    "repo": "Priwinn/planet-wars-rts",
+    "commit": "b5c8f0cf3125087320ec92eac2b319fc183f4f7a",
+    "path": "app/src/main/python/agents/baseline_policies.py",
+    "local": "third_party/guide_agents/Priwinn/b5c8f0cf/app/src/main/python/agents/baseline_policies.py",
+    "sha256": "320ac7b1dcddb4f199838b71b2a452d0b0d9a08a1c0dcf674427d2582e1918dc",
+    "url": "https://raw.githubusercontent.com/Priwinn/planet-wars-rts/b5c8f0cf3125087320ec92eac2b319fc183f4f7a/app/src/main/python/agents/baseline_policies.py",
+    "status": "integrated",
+    "module": "agents.imported.priwinn.baseline_policies",
+    "integrated_path": "app/src/main/python/agents/imported/priwinn/baseline_policies.py"
+  },
+  {
+    "label": "better-greedy",
+    "repo": "Priwinn/planet-wars-rts",
+    "commit": "b5c8f0cf3125087320ec92eac2b319fc183f4f7a",
+    "path": "app/src/main/python/agents/better_greedy_heuristic_agent.py",
+    "local": "third_party/guide_agents/Priwinn/b5c8f0cf/app/src/main/python/agents/better_greedy_heuristic_agent.py",
+    "sha256": "35ee6820266a4ef9e6dde66462814cb13902a51f85035508a44191136daf6eed",
+    "url": "https://raw.githubusercontent.com/Priwinn/planet-wars-rts/b5c8f0cf3125087320ec92eac2b319fc183f4f7a/app/src/main/python/agents/better_greedy_heuristic_agent.py",
+    "status": "integrated",
+    "module": "agents.imported.priwinn.better_greedy_heuristic_agent",
+    "integrated_path": "app/src/main/python/agents/imported/priwinn/better_greedy_heuristic_agent.py"
+  },
+  {
+    "label": "careful-greedy",
+    "repo": "Priwinn/planet-wars-rts",
+    "commit": "b5c8f0cf3125087320ec92eac2b319fc183f4f7a",
+    "path": "app/src/main/python/agents/careful_greedy_heuristic_agent.py",
+    "local": "third_party/guide_agents/Priwinn/b5c8f0cf/app/src/main/python/agents/careful_greedy_heuristic_agent.py",
+    "sha256": "7041ae94024a77a4e3b57dfa06b3701a457b0604082621006928c75bdc4e0184",
+    "url": "https://raw.githubusercontent.com/Priwinn/planet-wars-rts/b5c8f0cf3125087320ec92eac2b319fc183f4f7a/app/src/main/python/agents/careful_greedy_heuristic_agent.py",
+    "status": "integrated",
+    "module": "agents.imported.priwinn.careful_greedy_heuristic_agent",
+    "integrated_path": "app/src/main/python/agents/imported/priwinn/careful_greedy_heuristic_agent.py"
+  },
+  {
+    "label": "passive",
+    "repo": "Priwinn/planet-wars-rts",
+    "commit": "b5c8f0cf3125087320ec92eac2b319fc183f4f7a",
+    "path": "app/src/main/python/agents/passive_agent.py",
+    "local": "third_party/guide_agents/Priwinn/b5c8f0cf/app/src/main/python/agents/passive_agent.py",
+    "sha256": "1141873033e34e5529e72ade226254371bd7dc1e58125692c7cd4efbd1ed7e00",
+    "url": "https://raw.githubusercontent.com/Priwinn/planet-wars-rts/b5c8f0cf3125087320ec92eac2b319fc183f4f7a/app/src/main/python/agents/passive_agent.py",
+    "status": "integrated",
+    "module": "agents.imported.priwinn.passive_agent",
+    "integrated_path": "app/src/main/python/agents/imported/priwinn/passive_agent.py"
+  },
+  {
+    "label": "choco",
+    "repo": "Roch-16/planet-wars-rts",
+    "commit": "24952be121ac01ec6ffe4fcfdc7cb2220fd8422b",
+    "path": "app/src/main/kotlin/games/planetwars/agents/choco/ChocoAgent.kt",
+    "local": "third_party/guide_agents/Roch-16/24952be1/app/src/main/kotlin/games/planetwars/agents/choco/ChocoAgent.kt",
+    "sha256": "b933c08a0f3aebbfb605757c50954c1f31f6cfa88188c1882fd9df0d143364c8",
+    "url": "https://raw.githubusercontent.com/Roch-16/planet-wars-rts/24952be121ac01ec6ffe4fcfdc7cb2220fd8422b/app/src/main/kotlin/games/planetwars/agents/choco/ChocoAgent.kt",
+    "package": "games.planetwars.agents.imported.roch_16.choco",
+    "classes": [
+      "games.planetwars.agents.imported.roch_16.choco.ChocoAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/roch_16/choco/ChocoAgent.kt"
+  },
+  {
+    "label": "choco-wrapper",
+    "repo": "Roch-16/planet-wars-rts",
+    "commit": "24952be121ac01ec6ffe4fcfdc7cb2220fd8422b",
+    "path": "app/src/main/kotlin/games/planetwars/agents/choco/GameStateWrapper.kt",
+    "local": "third_party/guide_agents/Roch-16/24952be1/app/src/main/kotlin/games/planetwars/agents/choco/GameStateWrapper.kt",
+    "sha256": "f339d412e77ac0565dc0337fe8360946dae13620bdb0942dff50b9b8c1a18026",
+    "url": "https://raw.githubusercontent.com/Roch-16/planet-wars-rts/24952be121ac01ec6ffe4fcfdc7cb2220fd8422b/app/src/main/kotlin/games/planetwars/agents/choco/GameStateWrapper.kt",
+    "package": "games.planetwars.agents.imported.roch_16.choco",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/roch_16/choco/GameStateWrapper.kt"
+  },
+  {
+    "label": "choco-params",
+    "repo": "Roch-16/planet-wars-rts",
+    "commit": "24952be121ac01ec6ffe4fcfdc7cb2220fd8422b",
+    "path": "app/src/main/kotlin/games/planetwars/agents/choco/MCTSParams.kt",
+    "local": "third_party/guide_agents/Roch-16/24952be1/app/src/main/kotlin/games/planetwars/agents/choco/MCTSParams.kt",
+    "sha256": "c9d5849e92d648f1594a636ee3f9eb610897cbd6c3fc6268c905e9c67475a437",
+    "url": "https://raw.githubusercontent.com/Roch-16/planet-wars-rts/24952be121ac01ec6ffe4fcfdc7cb2220fd8422b/app/src/main/kotlin/games/planetwars/agents/choco/MCTSParams.kt",
+    "package": "games.planetwars.agents.imported.roch_16.choco",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/roch_16/choco/MCTSParams.kt"
+  },
+  {
+    "label": "choco-tree",
+    "repo": "Roch-16/planet-wars-rts",
+    "commit": "24952be121ac01ec6ffe4fcfdc7cb2220fd8422b",
+    "path": "app/src/main/kotlin/games/planetwars/agents/choco/MCTreeSearch.kt",
+    "local": "third_party/guide_agents/Roch-16/24952be1/app/src/main/kotlin/games/planetwars/agents/choco/MCTreeSearch.kt",
+    "sha256": "4430339684fa340dae4401756f2dfe33972f0b55435256a65aec59cb8a399f64",
+    "url": "https://raw.githubusercontent.com/Roch-16/planet-wars-rts/24952be121ac01ec6ffe4fcfdc7cb2220fd8422b/app/src/main/kotlin/games/planetwars/agents/choco/MCTreeSearch.kt",
+    "package": "games.planetwars.agents.imported.roch_16.choco",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/roch_16/choco/MCTreeSearch.kt"
+  },
+  {
+    "label": "full-smarter",
+    "repo": "XAI2/planet-wars-rts-2",
+    "commit": "a7a3067d1b84db6df46d2ee3add021e348268f02",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/FullObsSmarterAgent.kt",
+    "local": "third_party/guide_agents/XAI2/a7a3067d/app/src/main/kotlin/games/planetwars/agents/random/FullObsSmarterAgent.kt",
+    "sha256": "11a48e249569947ee46247899cb2b72d735bf1052c1ce9fc8e4f5d853749dfa0",
+    "url": "https://raw.githubusercontent.com/XAI2/planet-wars-rts-2/a7a3067d1b84db6df46d2ee3add021e348268f02/app/src/main/kotlin/games/planetwars/agents/random/FullObsSmarterAgent.kt",
+    "package": "games.planetwars.agents.imported.xai2.full_smarter",
+    "classes": [
+      "games.planetwars.agents.imported.xai2.full_smarter.FullObsSmarterAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/xai2/full_smarter/FullObsSmarterAgent.kt"
+  },
+  {
+    "label": "full-smarter4",
+    "repo": "XAI2/planet-wars-rts-2",
+    "commit": "a7a3067d1b84db6df46d2ee3add021e348268f02",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/FullObsSmarterAgent4.kt",
+    "local": "third_party/guide_agents/XAI2/a7a3067d/app/src/main/kotlin/games/planetwars/agents/random/FullObsSmarterAgent4.kt",
+    "sha256": "7a6853a370af1ee27a95c68cefefbdc351807a1a6c13aec14f862b5a11e765df",
+    "url": "https://raw.githubusercontent.com/XAI2/planet-wars-rts-2/a7a3067d1b84db6df46d2ee3add021e348268f02/app/src/main/kotlin/games/planetwars/agents/random/FullObsSmarterAgent4.kt",
+    "package": "games.planetwars.agents.imported.xai2.full_smarter4",
+    "classes": [
+      "games.planetwars.agents.imported.xai2.full_smarter4.FullObsSmarterAgent4"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/xai2/full_smarter4/FullObsSmarterAgent4.kt"
+  },
+  {
+    "label": "hybrid-greedy",
+    "repo": "XAI2/planet-wars-rts-2",
+    "commit": "a7a3067d1b84db6df46d2ee3add021e348268f02",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/HybridGreedyRHEAAgent.kt",
+    "local": "third_party/guide_agents/XAI2/a7a3067d/app/src/main/kotlin/games/planetwars/agents/random/HybridGreedyRHEAAgent.kt",
+    "sha256": "4f7e5407562e9a18a8e2e582a9e4a36893eefeae97aa4d4a19c5a3326d36482f",
+    "url": "https://raw.githubusercontent.com/XAI2/planet-wars-rts-2/a7a3067d1b84db6df46d2ee3add021e348268f02/app/src/main/kotlin/games/planetwars/agents/random/HybridGreedyRHEAAgent.kt",
+    "package": "games.planetwars.agents.imported.xai2.hybrid_greedy",
+    "classes": [
+      "games.planetwars.agents.imported.xai2.hybrid_greedy.HybridGreedyRHEAAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/xai2/hybrid_greedy/HybridGreedyRHEAAgent.kt"
+  },
+  {
+    "label": "partial-hybrid",
+    "repo": "XAI2/planet-wars-rts-2",
+    "commit": "a7a3067d1b84db6df46d2ee3add021e348268f02",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/PartialObservationHybridAgent.kt",
+    "local": "third_party/guide_agents/XAI2/a7a3067d/app/src/main/kotlin/games/planetwars/agents/random/PartialObservationHybridAgent.kt",
+    "sha256": "9087a82708a624c2b22cce0b6cf68bdb19ed83e7f9ac24eebee5d4c6425455b0",
+    "url": "https://raw.githubusercontent.com/XAI2/planet-wars-rts-2/a7a3067d1b84db6df46d2ee3add021e348268f02/app/src/main/kotlin/games/planetwars/agents/random/PartialObservationHybridAgent.kt",
+    "package": "games.planetwars.agents.imported.xai2.partial_hybrid",
+    "classes": [
+      "games.planetwars.agents.imported.xai2.partial_hybrid.PartialObservationHybridAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/xai2/partial_hybrid/PartialObservationHybridAgent.kt"
+  },
+  {
+    "label": "po-rhea",
+    "repo": "XAI2/planet-wars-rts-2",
+    "commit": "a7a3067d1b84db6df46d2ee3add021e348268f02",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/PartialObservationRHEAAgent.kt",
+    "local": "third_party/guide_agents/XAI2/a7a3067d/app/src/main/kotlin/games/planetwars/agents/random/PartialObservationRHEAAgent.kt",
+    "sha256": "d1c42774c9796049b4dcce4a56c29939f07c975115839fe88c58e7c5034de95b",
+    "url": "https://raw.githubusercontent.com/XAI2/planet-wars-rts-2/a7a3067d1b84db6df46d2ee3add021e348268f02/app/src/main/kotlin/games/planetwars/agents/random/PartialObservationRHEAAgent.kt",
+    "package": "games.planetwars.agents.imported.xai2.po_rhea",
+    "classes": [
+      "games.planetwars.agents.imported.xai2.po_rhea.PartialObservationRHEAAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/xai2/po_rhea/PartialObservationRHEAAgent.kt"
+  },
+  {
+    "label": "po-smarter",
+    "repo": "XAI2/planet-wars-rts-2",
+    "commit": "a7a3067d1b84db6df46d2ee3add021e348268f02",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/PartialObservationSmarterAgent.kt",
+    "local": "third_party/guide_agents/XAI2/a7a3067d/app/src/main/kotlin/games/planetwars/agents/random/PartialObservationSmarterAgent.kt",
+    "sha256": "3b21f913820a8cf41e177509cd32816b59bb788f524d358b863b2b77a385548e",
+    "url": "https://raw.githubusercontent.com/XAI2/planet-wars-rts-2/a7a3067d1b84db6df46d2ee3add021e348268f02/app/src/main/kotlin/games/planetwars/agents/random/PartialObservationSmarterAgent.kt",
+    "package": "games.planetwars.agents.imported.xai2.po_smarter",
+    "classes": [
+      "games.planetwars.agents.imported.xai2.po_smarter.PartialObservationSmarterAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/xai2/po_smarter/PartialObservationSmarterAgent.kt"
+  },
+  {
+    "label": "xai-rhea",
+    "repo": "XAI2/planet-wars-rts-2",
+    "commit": "a7a3067d1b84db6df46d2ee3add021e348268f02",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/RHEAAgent.kt",
+    "local": "third_party/guide_agents/XAI2/a7a3067d/app/src/main/kotlin/games/planetwars/agents/random/RHEAAgent.kt",
+    "sha256": "2808da029339d032092b97efd987651025c17c7c0ffda1fce8d51c615b40b0b3",
+    "url": "https://raw.githubusercontent.com/XAI2/planet-wars-rts-2/a7a3067d1b84db6df46d2ee3add021e348268f02/app/src/main/kotlin/games/planetwars/agents/random/RHEAAgent.kt",
+    "package": "games.planetwars.agents.imported.xai2.xai_rhea",
+    "classes": [
+      "games.planetwars.agents.imported.xai2.xai_rhea.RHEAAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/xai2/xai_rhea/RHEAAgent.kt"
+  },
+  {
+    "label": "smarter4",
+    "repo": "XAI2/planet-wars-rts-2",
+    "commit": "a7a3067d1b84db6df46d2ee3add021e348268f02",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/SmarterAgent4.kt",
+    "local": "third_party/guide_agents/XAI2/a7a3067d/app/src/main/kotlin/games/planetwars/agents/random/SmarterAgent4.kt",
+    "sha256": "fc70bd411cda4fd0ec42dc4bf082be2cda33dca6bfcd3849db1d993f17ed580c",
+    "url": "https://raw.githubusercontent.com/XAI2/planet-wars-rts-2/a7a3067d1b84db6df46d2ee3add021e348268f02/app/src/main/kotlin/games/planetwars/agents/random/SmarterAgent4.kt",
+    "package": "games.planetwars.agents.imported.xai2.smarter4",
+    "classes": [
+      "games.planetwars.agents.imported.xai2.smarter4.SmarterAgent4"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/xai2/smarter4/SmarterAgent4.kt"
+  },
+  {
+    "label": "abuzar-mcts",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "1924d63817ce0018b15d42f5bf3e41f62b547c08",
+    "path": "app/src/main/kotlin/games/planetwars/agents/mcts/MCTSAgent.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/1924d638/app/src/main/kotlin/games/planetwars/agents/mcts/MCTSAgent.kt",
+    "sha256": "f6bcb285fb96447f2701176fb6d0340c92e99623f254bed7e94b45e29cff2be9",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/1924d63817ce0018b15d42f5bf3e41f62b547c08/app/src/main/kotlin/games/planetwars/agents/mcts/MCTSAgent.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.abuzar_mcts",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.abuzar_mcts.MCTSAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/abuzar_mcts/MCTSAgent.kt"
+  },
+  {
+    "label": "support",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "1924d63817ce0018b15d42f5bf3e41f62b547c08",
+    "path": "app/src/main/kotlin/games/planetwars/agents/rl/ActionEncoder.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/1924d638/app/src/main/kotlin/games/planetwars/agents/rl/ActionEncoder.kt",
+    "sha256": "fd6d9060fbc24acd8c3fca4be06363c416ae3fb7a0b409e6de770ee56a4490b9",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/1924d63817ce0018b15d42f5bf3e41f62b547c08/app/src/main/kotlin/games/planetwars/agents/rl/ActionEncoder.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.rl",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/rl/ActionEncoder.kt"
+  },
+  {
+    "label": "dummy-q",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "1924d63817ce0018b15d42f5bf3e41f62b547c08",
+    "path": "app/src/main/kotlin/games/planetwars/agents/rl/DummyQNetwork.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/1924d638/app/src/main/kotlin/games/planetwars/agents/rl/DummyQNetwork.kt",
+    "sha256": "c50af68c60df49f889f3a5b409c602c06c9185ad8876090b710038c373b32ef2",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/1924d63817ce0018b15d42f5bf3e41f62b547c08/app/src/main/kotlin/games/planetwars/agents/rl/DummyQNetwork.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.rl",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/rl/DummyQNetwork.kt"
+  },
+  {
+    "label": "support",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "1924d63817ce0018b15d42f5bf3e41f62b547c08",
+    "path": "app/src/main/kotlin/games/planetwars/agents/rl/Optimizer.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/1924d638/app/src/main/kotlin/games/planetwars/agents/rl/Optimizer.kt",
+    "sha256": "ed36c7aae37d7572f41f2834149c3ed9e9973d8ac311bb866561eef2c666eab9",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/1924d63817ce0018b15d42f5bf3e41f62b547c08/app/src/main/kotlin/games/planetwars/agents/rl/Optimizer.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.rl",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/rl/Optimizer.kt"
+  },
+  {
+    "label": "rl-agent",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "1924d63817ce0018b15d42f5bf3e41f62b547c08",
+    "path": "app/src/main/kotlin/games/planetwars/agents/rl/RLAgent.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/1924d638/app/src/main/kotlin/games/planetwars/agents/rl/RLAgent.kt",
+    "sha256": "be3ab3d8322d4901cc4617a34875fd9adc6d3ac3a100348c400fa0d6d96e1050",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/1924d63817ce0018b15d42f5bf3e41f62b547c08/app/src/main/kotlin/games/planetwars/agents/rl/RLAgent.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.rl",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.rl.RLAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/rl/RLAgent.kt"
+  },
+  {
+    "label": "support",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "1924d63817ce0018b15d42f5bf3e41f62b547c08",
+    "path": "app/src/main/kotlin/games/planetwars/agents/rl/RLLogger.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/1924d638/app/src/main/kotlin/games/planetwars/agents/rl/RLLogger.kt",
+    "sha256": "d3f05c76797c665394e8a8e9ff6890ebf30a6b263eeb33260acaa7e9c6ee9afb",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/1924d63817ce0018b15d42f5bf3e41f62b547c08/app/src/main/kotlin/games/planetwars/agents/rl/RLLogger.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.rl",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/rl/RLLogger.kt"
+  },
+  {
+    "label": "support",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "1924d63817ce0018b15d42f5bf3e41f62b547c08",
+    "path": "app/src/main/kotlin/games/planetwars/agents/rl/ReplayMemory.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/1924d638/app/src/main/kotlin/games/planetwars/agents/rl/ReplayMemory.kt",
+    "sha256": "bbc6b71743ba80cf2c085db940f8a6d5ddb3c6c9e8ac8d6276fc81e87078b5fd",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/1924d63817ce0018b15d42f5bf3e41f62b547c08/app/src/main/kotlin/games/planetwars/agents/rl/ReplayMemory.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.rl",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/rl/ReplayMemory.kt"
+  },
+  {
+    "label": "support",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "1924d63817ce0018b15d42f5bf3e41f62b547c08",
+    "path": "app/src/main/kotlin/games/planetwars/agents/rl/StateEncoder.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/1924d638/app/src/main/kotlin/games/planetwars/agents/rl/StateEncoder.kt",
+    "sha256": "4e40437b8169d846a7f1d266613042b53e3d941cb0fc2ff97c1702ac43ed99cc",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/1924d63817ce0018b15d42f5bf3e41f62b547c08/app/src/main/kotlin/games/planetwars/agents/rl/StateEncoder.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.rl",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/rl/StateEncoder.kt"
+  },
+  {
+    "label": "strategic-dynamic",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "401c87c6f1f45a1b2e39f651eb6cb32b83722aaa",
+    "path": "app/src/main/kotlin/games/planetwars/agents/strategic/StrategicAgentDynamic.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/401c87c6/app/src/main/kotlin/games/planetwars/agents/strategic/StrategicAgentDynamic.kt",
+    "sha256": "1a6103909fdd65316f82d00268ed7060848a5a151f1189d50b1e600e6d8c03fa",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/401c87c6f1f45a1b2e39f651eb6cb32b83722aaa/app/src/main/kotlin/games/planetwars/agents/strategic/StrategicAgentDynamic.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.strategic_dynamic",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.strategic_dynamic.StrategicAgentDynamic"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/strategic_dynamic/StrategicAgentDynamic.kt"
+  },
+  {
+    "label": "titans1",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "401c87c6f1f45a1b2e39f651eb6cb32b83722aaa",
+    "path": "app/src/main/kotlin/games/planetwars/agents/strategic/TeamTitansAgentV1.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/401c87c6/app/src/main/kotlin/games/planetwars/agents/strategic/TeamTitansAgentV1.kt",
+    "sha256": "7f185d531e58cb23a61a121ebc43d665623c5bd4c24e1825f0330561e69a0354",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/401c87c6f1f45a1b2e39f651eb6cb32b83722aaa/app/src/main/kotlin/games/planetwars/agents/strategic/TeamTitansAgentV1.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.titans1",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.titans1.TeamTitansAgentV1"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/titans1/TeamTitansAgentV1.kt"
+  },
+  {
+    "label": "titans3",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "401c87c6f1f45a1b2e39f651eb6cb32b83722aaa",
+    "path": "app/src/main/kotlin/games/planetwars/agents/strategic/TeamTitansAgentV3.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/401c87c6/app/src/main/kotlin/games/planetwars/agents/strategic/TeamTitansAgentV3.kt",
+    "sha256": "241396778b5172e81ea821fbe17d90022a24b4d8accd05cf6dbc48af02105683",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/401c87c6f1f45a1b2e39f651eb6cb32b83722aaa/app/src/main/kotlin/games/planetwars/agents/strategic/TeamTitansAgentV3.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.titans3",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.titans3.TeamTitansAgentV3"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/titans3/TeamTitansAgentV3.kt"
+  },
+  {
+    "label": "adaptive",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "50489e8cf4efdee080d39f41161c36ef815d7aab",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/AdaptiveHeuristicAgent.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/50489e8c/app/src/main/kotlin/games/planetwars/agents/random/AdaptiveHeuristicAgent.kt",
+    "sha256": "999aa1d0da64f6ca994a5fbcd3a78406ae134c000c2a8c431ac1b8dd9ce1efc1",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/50489e8cf4efdee080d39f41161c36ef815d7aab/app/src/main/kotlin/games/planetwars/agents/random/AdaptiveHeuristicAgent.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.adaptive",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.adaptive.AdaptiveHeuristicAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/adaptive/AdaptiveHeuristicAgent.kt"
+  },
+  {
+    "label": "cheeni",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "50489e8cf4efdee080d39f41161c36ef815d7aab",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/HybridStrategicEvoAgentCheeni.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/50489e8c/app/src/main/kotlin/games/planetwars/agents/random/HybridStrategicEvoAgentCheeni.kt",
+    "sha256": "c9d2213c51cda4cf23d089f5b738e5157c2b7c2b1945734ce87213b250b8c62d",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/50489e8cf4efdee080d39f41161c36ef815d7aab/app/src/main/kotlin/games/planetwars/agents/random/HybridStrategicEvoAgentCheeni.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.cheeni",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.cheeni.HybridStrategicEvoAgentCheeni"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/cheeni/HybridStrategicEvoAgentCheeni.kt"
+  },
+  {
+    "label": "self-tuning",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "50489e8cf4efdee080d39f41161c36ef815d7aab",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/SelfTuningHeuristicAgent.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/50489e8c/app/src/main/kotlin/games/planetwars/agents/random/SelfTuningHeuristicAgent.kt",
+    "sha256": "eab50168eae23f8da48b78ef2ce023f240734f18642f614e44aeb7ffacc3fdf5",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/50489e8cf4efdee080d39f41161c36ef815d7aab/app/src/main/kotlin/games/planetwars/agents/random/SelfTuningHeuristicAgent.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.adaptive",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.adaptive.SelfTuningHeuristicAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/adaptive/SelfTuningHeuristicAgent.kt"
+  },
+  {
+    "label": "strategic-ammar",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "50489e8cf4efdee080d39f41161c36ef815d7aab",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/StrategicHeuristicAgentAmmar.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/50489e8c/app/src/main/kotlin/games/planetwars/agents/random/StrategicHeuristicAgentAmmar.kt",
+    "sha256": "b116c1799db57c26e6cdcd633edb6e0f258c19051f7e09e657148ebaaec5b913",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/50489e8cf4efdee080d39f41161c36ef815d7aab/app/src/main/kotlin/games/planetwars/agents/random/StrategicHeuristicAgentAmmar.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.strategic_ammar",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.strategic_ammar.StrategicHeuristicAgentAmmar"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/strategic_ammar/StrategicHeuristicAgentAmmar.kt"
+  },
+  {
+    "label": "tunable",
+    "repo": "abuzar-rasool/planet-wars-rts",
+    "commit": "50489e8cf4efdee080d39f41161c36ef815d7aab",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/TunableHeuristicAgent.kt",
+    "local": "third_party/guide_agents/abuzar-rasool/50489e8c/app/src/main/kotlin/games/planetwars/agents/random/TunableHeuristicAgent.kt",
+    "sha256": "592e4e7b530d190281c6bfa796c4a46b73892ca9c6d0199a6c4b92f920049cff",
+    "url": "https://raw.githubusercontent.com/abuzar-rasool/planet-wars-rts/50489e8cf4efdee080d39f41161c36ef815d7aab/app/src/main/kotlin/games/planetwars/agents/random/TunableHeuristicAgent.kt",
+    "package": "games.planetwars.agents.imported.abuzar_rasool.adaptive",
+    "classes": [
+      "games.planetwars.agents.imported.abuzar_rasool.adaptive.TunableHeuristicAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/abuzar_rasool/adaptive/TunableHeuristicAgent.kt"
+  },
+  {
+    "label": "support",
+    "repo": "aerika007/planet-wars-rts",
+    "commit": "f0fa14d736220c9a3a2f73c273223539176aec4e",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/PartialObservationSmarterAgent.kt",
+    "local": "third_party/guide_agents/aerika007/f0fa14d7/app/src/main/kotlin/games/planetwars/agents/random/PartialObservationSmarterAgent.kt",
+    "sha256": "9da907ee898afdf5d089c4c9395adfd987ff2eba07dedd5213b9618eb7ef6805",
+    "url": "https://raw.githubusercontent.com/aerika007/planet-wars-rts/f0fa14d736220c9a3a2f73c273223539176aec4e/app/src/main/kotlin/games/planetwars/agents/random/PartialObservationSmarterAgent.kt",
+    "package": "games.planetwars.agents.imported.aerika007.support",
+    "classes": [
+      "games.planetwars.agents.imported.aerika007.support.PartialObservationSmarterAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/aerika007/support/PartialObservationSmarterAgent.kt"
+  },
+  {
+    "label": "optimized-rhea",
+    "repo": "aerika007/planet-wars-rts",
+    "commit": "f0fa14d736220c9a3a2f73c273223539176aec4e",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/RHEAAgent.kt",
+    "local": "third_party/guide_agents/aerika007/f0fa14d7/app/src/main/kotlin/games/planetwars/agents/random/RHEAAgent.kt",
+    "sha256": "539cd70b2761ae00366869040838be1622da08bb838cbdfb68bc3cedd7f01a3b",
+    "url": "https://raw.githubusercontent.com/aerika007/planet-wars-rts/f0fa14d736220c9a3a2f73c273223539176aec4e/app/src/main/kotlin/games/planetwars/agents/random/RHEAAgent.kt",
+    "package": "games.planetwars.agents.imported.aerika007.optimized_rhea",
+    "classes": [
+      "games.planetwars.agents.imported.aerika007.optimized_rhea.RHEAAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/aerika007/optimized_rhea/RHEAAgent.kt"
+  },
+  {
+    "label": "aerika-smarter",
+    "repo": "aerika007/planet-wars-rts",
+    "commit": "f0fa14d736220c9a3a2f73c273223539176aec4e",
+    "path": "app/src/main/kotlin/games/planetwars/agents/random/SmarterAgent.kt",
+    "local": "third_party/guide_agents/aerika007/f0fa14d7/app/src/main/kotlin/games/planetwars/agents/random/SmarterAgent.kt",
+    "sha256": "9153c6c1bfab13a278924cf0f982a582f1d06f27c95db1193d27f23124a18b73",
+    "url": "https://raw.githubusercontent.com/aerika007/planet-wars-rts/f0fa14d736220c9a3a2f73c273223539176aec4e/app/src/main/kotlin/games/planetwars/agents/random/SmarterAgent.kt",
+    "package": "games.planetwars.agents.imported.aerika007.aerika_smarter",
+    "classes": [
+      "games.planetwars.agents.imported.aerika007.aerika_smarter.SmarterAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/aerika007/aerika_smarter/SmarterAgent.kt"
+  },
+  {
+    "label": "aliniko-greedy",
+    "repo": "aliniko/planet-wars-rts",
+    "commit": "4570fcd5eac42a6b24d737baacfc90a86fb2ff4d",
+    "path": "app/src/main/kotlin/competition_entry/GreedyHeuristicAgent.kt",
+    "local": "third_party/guide_agents/aliniko/4570fcd5/app/src/main/kotlin/competition_entry/GreedyHeuristicAgent.kt",
+    "sha256": "640e98d4a415385c9fb18f0ebdc9991ce3c38bd33722331bc82b3ef0aad9afc6",
+    "url": "https://raw.githubusercontent.com/aliniko/planet-wars-rts/4570fcd5eac42a6b24d737baacfc90a86fb2ff4d/app/src/main/kotlin/competition_entry/GreedyHeuristicAgent.kt",
+    "package": "games.planetwars.agents.imported.aliniko.aliniko_greedy",
+    "classes": [
+      "games.planetwars.agents.imported.aliniko.aliniko_greedy.GreedyHeuristicAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/aliniko/aliniko_greedy/GreedyHeuristicAgent.kt"
+  },
+  {
+    "label": "rhea1",
+    "repo": "aliniko/planet-wars-rts",
+    "commit": "4570fcd5eac42a6b24d737baacfc90a86fb2ff4d",
+    "path": "app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent1.kt",
+    "local": "third_party/guide_agents/aliniko/4570fcd5/app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent1.kt",
+    "sha256": "bf74f3677217c0bb8dd90fb45880edbb3e7f8237fd162650c9d8e217555b042f",
+    "url": "https://raw.githubusercontent.com/aliniko/planet-wars-rts/4570fcd5eac42a6b24d737baacfc90a86fb2ff4d/app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent1.kt",
+    "package": "games.planetwars.agents.imported.aliniko.rhea1",
+    "classes": [
+      "games.planetwars.agents.imported.aliniko.rhea1.RHEAAgent1"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/aliniko/rhea1/RHEAAgent1.kt"
+  },
+  {
+    "label": "rhea4",
+    "repo": "aliniko/planet-wars-rts",
+    "commit": "4570fcd5eac42a6b24d737baacfc90a86fb2ff4d",
+    "path": "app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent4.kt",
+    "local": "third_party/guide_agents/aliniko/4570fcd5/app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent4.kt",
+    "sha256": "624c365961dda4f06cbb8ab9ee134fdf89bdfd36e94b35da99c97099948bbf25",
+    "url": "https://raw.githubusercontent.com/aliniko/planet-wars-rts/4570fcd5eac42a6b24d737baacfc90a86fb2ff4d/app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent4.kt",
+    "package": "games.planetwars.agents.imported.aliniko.rhea4",
+    "classes": [
+      "games.planetwars.agents.imported.aliniko.rhea4.RHEAAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/aliniko/rhea4/RHEAAgent4.kt"
+  },
+  {
+    "label": "rhea13",
+    "repo": "aliniko/planet-wars-rts",
+    "commit": "4570fcd5eac42a6b24d737baacfc90a86fb2ff4d",
+    "path": "app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent_v1_3.kt",
+    "local": "third_party/guide_agents/aliniko/4570fcd5/app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent_v1_3.kt",
+    "sha256": "d6353a2acc61baa3e42b03afb8884883030338679d87b2ea41490ffa7ea65ed8",
+    "url": "https://raw.githubusercontent.com/aliniko/planet-wars-rts/4570fcd5eac42a6b24d737baacfc90a86fb2ff4d/app/src/main/kotlin/games/planetwars/agents/ForwardThinker/RHEAAgent_v1_3.kt",
+    "package": "games.planetwars.agents.imported.aliniko.rhea13",
+    "classes": [
+      "games.planetwars.agents.imported.aliniko.rhea13.RHEAAgent_v1_3"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/aliniko/rhea13/RHEAAgent_v1_3.kt"
+  },
+  {
+    "label": "advanced-evo",
+    "repo": "aliniko/planet-wars-rts",
+    "commit": "4570fcd5eac42a6b24d737baacfc90a86fb2ff4d",
+    "path": "app/src/main/kotlin/games/planetwars/agents/evo/AdvancedEvoAgent.kt",
+    "local": "third_party/guide_agents/aliniko/4570fcd5/app/src/main/kotlin/games/planetwars/agents/evo/AdvancedEvoAgent.kt",
+    "sha256": "59b42c5dc2f1e068b8f0c0c3be143f9ca456b5b3cf438b10049e54ca75f96504",
+    "url": "https://raw.githubusercontent.com/aliniko/planet-wars-rts/4570fcd5eac42a6b24d737baacfc90a86fb2ff4d/app/src/main/kotlin/games/planetwars/agents/evo/AdvancedEvoAgent.kt",
+    "package": "games.planetwars.agents.imported.aliniko.advanced_evo",
+    "classes": [
+      "games.planetwars.agents.imported.aliniko.advanced_evo.AdvancedEvoAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/aliniko/advanced_evo/AdvancedEvoAgent.kt"
+  },
+  {
+    "label": "ammar-mcts",
+    "repo": "ammarlakho/planet-wars-rts",
+    "commit": "638af6c4291228875bfca3d58e4188dd8853adc7",
+    "path": "app/src/main/kotlin/games/planetwars/agents/strategic/MCTSAgent.kt",
+    "local": "third_party/guide_agents/ammarlakho/638af6c4/app/src/main/kotlin/games/planetwars/agents/strategic/MCTSAgent.kt",
+    "sha256": "09cd301f8cae08d15b0091be889b03d7646e1e6625df8ce6cbc435182ae1d98e",
+    "url": "https://raw.githubusercontent.com/ammarlakho/planet-wars-rts/638af6c4291228875bfca3d58e4188dd8853adc7/app/src/main/kotlin/games/planetwars/agents/strategic/MCTSAgent.kt",
+    "package": "games.planetwars.agents.imported.ammarlakho.ammar_mcts",
+    "classes": [
+      "games.planetwars.agents.imported.ammarlakho.ammar_mcts.MCTSAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/ammarlakho/ammar_mcts/MCTSAgent.kt"
+  },
+  {
+    "label": "strategic-heuristic",
+    "repo": "ammarlakho/planet-wars-rts",
+    "commit": "638af6c4291228875bfca3d58e4188dd8853adc7",
+    "path": "app/src/main/kotlin/games/planetwars/agents/strategic/StrategicHeuristicAgent.kt",
+    "local": "third_party/guide_agents/ammarlakho/638af6c4/app/src/main/kotlin/games/planetwars/agents/strategic/StrategicHeuristicAgent.kt",
+    "sha256": "e2bee96d34b416d709a591311a4c45b372beb5f2945aca9e6b3bf60fe882a652",
+    "url": "https://raw.githubusercontent.com/ammarlakho/planet-wars-rts/638af6c4291228875bfca3d58e4188dd8853adc7/app/src/main/kotlin/games/planetwars/agents/strategic/StrategicHeuristicAgent.kt",
+    "package": "games.planetwars.agents.imported.ammarlakho.strategic_heuristic",
+    "classes": [
+      "games.planetwars.agents.imported.ammarlakho.strategic_heuristic.StrategicHeuristicAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/ammarlakho/strategic_heuristic/StrategicHeuristicAgent.kt"
+  },
+  {
+    "label": "support",
+    "repo": "ammarlakho/planet-wars-rts",
+    "commit": "638af6c4291228875bfca3d58e4188dd8853adc7",
+    "path": "app/src/main/kotlin/games/planetwars/core/ForwardModelAdapter.kt",
+    "local": "third_party/guide_agents/ammarlakho/638af6c4/app/src/main/kotlin/games/planetwars/core/ForwardModelAdapter.kt",
+    "sha256": "64f80dc0fbf2f33ccc1cc878043e2d755dec44641469dcbfcb9f7e9201506d8f",
+    "url": "https://raw.githubusercontent.com/ammarlakho/planet-wars-rts/638af6c4291228875bfca3d58e4188dd8853adc7/app/src/main/kotlin/games/planetwars/core/ForwardModelAdapter.kt",
+    "package": "games.planetwars.agents.imported.ammarlakho.adapter",
+    "classes": [],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/ammarlakho/adapter/ForwardModelAdapter.kt"
+  },
+  {
+    "label": "flatmc",
+    "repo": "georgezzyang/planet-wars-rts-george",
+    "commit": "97f8d6c1ffee652c7951110b2604cd5e0de24703",
+    "path": "app/src/main/java/competition_entry/FlatMCAgent.java",
+    "local": "third_party/guide_agents/georgezzyang/97f8d6c1/app/src/main/java/competition_entry/FlatMCAgent.java",
+    "sha256": "1f65bbd0d875f9fd6c5b1e6145e3e20184b62fa4068c07f29890f35026157e49",
+    "url": "https://raw.githubusercontent.com/georgezzyang/planet-wars-rts-george/97f8d6c1ffee652c7951110b2604cd5e0de24703/app/src/main/java/competition_entry/FlatMCAgent.java",
+    "package": "games.planetwars.agents.imported.georgezzyang.george",
+    "classes": [
+      "games.planetwars.agents.imported.georgezzyang.george.FlatMCAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/java/games/planetwars/agents/imported/georgezzyang/george/FlatMCAgent.java"
+  },
+  {
+    "label": "flat-naive",
+    "repo": "georgezzyang/planet-wars-rts-george",
+    "commit": "97f8d6c1ffee652c7951110b2604cd5e0de24703",
+    "path": "app/src/main/java/competition_entry/FlatNaiveSamplingAgent.java",
+    "local": "third_party/guide_agents/georgezzyang/97f8d6c1/app/src/main/java/competition_entry/FlatNaiveSamplingAgent.java",
+    "sha256": "0c8c7c7663e9a509a6be597f5347da2088c7d706f5fca12e1b852092c77c5208",
+    "url": "https://raw.githubusercontent.com/georgezzyang/planet-wars-rts-george/97f8d6c1ffee652c7951110b2604cd5e0de24703/app/src/main/java/competition_entry/FlatNaiveSamplingAgent.java",
+    "package": "games.planetwars.agents.imported.georgezzyang.george",
+    "classes": [
+      "games.planetwars.agents.imported.georgezzyang.george.FlatNaiveSamplingAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/java/games/planetwars/agents/imported/georgezzyang/george/FlatNaiveSamplingAgent.java"
+  },
+  {
+    "label": "george-heuristic",
+    "repo": "georgezzyang/planet-wars-rts-george",
+    "commit": "97f8d6c1ffee652c7951110b2604cd5e0de24703",
+    "path": "app/src/main/java/competition_entry/HeuristicAgent.java",
+    "local": "third_party/guide_agents/georgezzyang/97f8d6c1/app/src/main/java/competition_entry/HeuristicAgent.java",
+    "sha256": "b8b3646047013160bc0cd2ea9a45c489916226c98a9b7a6fad42eff2dcbb9692",
+    "url": "https://raw.githubusercontent.com/georgezzyang/planet-wars-rts-george/97f8d6c1ffee652c7951110b2604cd5e0de24703/app/src/main/java/competition_entry/HeuristicAgent.java",
+    "package": "games.planetwars.agents.imported.georgezzyang.george",
+    "classes": [
+      "games.planetwars.agents.imported.georgezzyang.george.HeuristicAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/java/games/planetwars/agents/imported/georgezzyang/george/HeuristicAgent.java"
+  },
+  {
+    "label": "meta",
+    "repo": "georgezzyang/planet-wars-rts-george",
+    "commit": "97f8d6c1ffee652c7951110b2604cd5e0de24703",
+    "path": "app/src/main/java/competition_entry/MetaHeuristicAgent.java",
+    "local": "third_party/guide_agents/georgezzyang/97f8d6c1/app/src/main/java/competition_entry/MetaHeuristicAgent.java",
+    "sha256": "6f1d7723f068803e1a7084ee7cccfd500a223595f2edb36c8d8e11dbfd66239c",
+    "url": "https://raw.githubusercontent.com/georgezzyang/planet-wars-rts-george/97f8d6c1ffee652c7951110b2604cd5e0de24703/app/src/main/java/competition_entry/MetaHeuristicAgent.java",
+    "package": "games.planetwars.agents.imported.georgezzyang.george",
+    "classes": [
+      "games.planetwars.agents.imported.georgezzyang.george.MetaHeuristicAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/java/games/planetwars/agents/imported/georgezzyang/george/MetaHeuristicAgent.java"
+  },
+  {
+    "label": "naive-mcts",
+    "repo": "georgezzyang/planet-wars-rts-george",
+    "commit": "97f8d6c1ffee652c7951110b2604cd5e0de24703",
+    "path": "app/src/main/java/competition_entry/NaiveMCTSAgent.java",
+    "local": "third_party/guide_agents/georgezzyang/97f8d6c1/app/src/main/java/competition_entry/NaiveMCTSAgent.java",
+    "sha256": "9a9537c505f93e26010a0868a7e4dd6d17b57fb76e0a7a867fbf80066cb9eea2",
+    "url": "https://raw.githubusercontent.com/georgezzyang/planet-wars-rts-george/97f8d6c1ffee652c7951110b2604cd5e0de24703/app/src/main/java/competition_entry/NaiveMCTSAgent.java",
+    "package": "games.planetwars.agents.imported.georgezzyang.george",
+    "classes": [
+      "games.planetwars.agents.imported.georgezzyang.george.NaiveMCTSAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/java/games/planetwars/agents/imported/georgezzyang/george/NaiveMCTSAgent.java"
+  },
+  {
+    "label": "uct",
+    "repo": "georgezzyang/planet-wars-rts-george",
+    "commit": "97f8d6c1ffee652c7951110b2604cd5e0de24703",
+    "path": "app/src/main/java/competition_entry/UCTAgent.java",
+    "local": "third_party/guide_agents/georgezzyang/97f8d6c1/app/src/main/java/competition_entry/UCTAgent.java",
+    "sha256": "efec72d941c409840f42e19009752bd67ca019619a8ea70793497afcd70fe85c",
+    "url": "https://raw.githubusercontent.com/georgezzyang/planet-wars-rts-george/97f8d6c1ffee652c7951110b2604cd5e0de24703/app/src/main/java/competition_entry/UCTAgent.java",
+    "package": "games.planetwars.agents.imported.georgezzyang.george",
+    "classes": [
+      "games.planetwars.agents.imported.georgezzyang.george.UCTAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/java/games/planetwars/agents/imported/georgezzyang/george/UCTAgent.java"
+  },
+  {
+    "label": "genetic",
+    "repo": "likang03/planet-wars-rts",
+    "commit": "04b0974eceaf874a434e27f585dd91d9dddbbee6",
+    "path": "app/src/main/python/agents/genetic_agent.py",
+    "local": "third_party/guide_agents/likang03/04b0974e/app/src/main/python/agents/genetic_agent.py",
+    "sha256": "c23e916a4699eacba0b580d3358e68bd2a1503f8e243ae00fbdeea7b35269ebe",
+    "url": "https://raw.githubusercontent.com/likang03/planet-wars-rts/04b0974eceaf874a434e27f585dd91d9dddbbee6/app/src/main/python/agents/genetic_agent.py",
+    "status": "integrated",
+    "module": "agents.imported.likang03.genetic_agent",
+    "integrated_path": "app/src/main/python/agents/imported/likang03/genetic_agent.py"
+  },
+  {
+    "label": "philrod-evo",
+    "repo": "philrod1/planet-wars-rts",
+    "commit": "3bbe57ddd87ef73e3559d98f954b97ccea472f51",
+    "path": "app/src/main/kotlin/games/planetwars/agents/evo/SimpleEvoAgent.kt",
+    "local": "third_party/guide_agents/philrod1/3bbe57dd/app/src/main/kotlin/games/planetwars/agents/evo/SimpleEvoAgent.kt",
+    "sha256": "e14f11e0c239a3e4d2cdc420212f056fde43a091e4581e348231a38ff67448ab",
+    "url": "https://raw.githubusercontent.com/philrod1/planet-wars-rts/3bbe57ddd87ef73e3559d98f954b97ccea472f51/app/src/main/kotlin/games/planetwars/agents/evo/SimpleEvoAgent.kt",
+    "package": "games.planetwars.agents.imported.philrod1.philrod_evo",
+    "classes": [
+      "games.planetwars.agents.imported.philrod1.philrod_evo.SimpleEvoAgent"
+    ],
+    "status": "integrated",
+    "integrated_path": "app/src/main/kotlin/games/planetwars/agents/imported/philrod1/philrod_evo/SimpleEvoAgent.kt"
+  }
+]

@@ -127,3 +127,18 @@ tasks.register<JavaExec>("runHumanGame") {
     mainClass.set("games.planetwars.view.RunHumanGameKt")
     classpath = sourceSets["main"].runtimeClasspath
 }
+
+tasks.register<JavaExec>("runGuideAgents") {
+    workingDir = rootProject.projectDir
+    mainClass.set("games.planetwars.runners.RunGuideAgentsKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    project.findProperty("guideArgs")?.toString()?.let { args(it.split(" ").filter(String::isNotBlank)) }
+    maxHeapSize = "1g"
+}
+
+tasks.register("writeGuideClasspath") {
+    dependsOn("classes")
+    doLast {
+        rootProject.layout.buildDirectory.file("guide-classpath.txt").get().asFile.writeText(sourceSets["main"].runtimeClasspath.asPath)
+    }
+}

@@ -1,5 +1,7 @@
 # Planet Wars RTS
 
+Verified imported bots are available through the [guide agent catalog](docs/guide-agents.md), with pinned upstream sources, licenses, launch instructions, strict smoke checks, and an [excluded bot audit](docs/guide-agent-exclusions.md).
+
 <img width="406" alt="image" src="https://github.com/user-attachments/assets/d70c0d2a-bd57-4795-9ec4-fb35a401f8f3" alt="QR Code" width="150" align="right"/>
 
 
