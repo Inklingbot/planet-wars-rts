@@ -28,7 +28,7 @@ class TeamTitan(PlanetWarsPlayer):
         for src_planet in src_planets:
             if src_planet.n_ships >= 1:
                 for dest_planet in all_planets:
-                    num_ships_options = [src_planet.n_ships, int(src_planet.n_ships*0.5), int(src_planet.n_ships*0.25)]
+                    num_ships_options = [src_planet.n_ships, src_planet.n_ships*0.5, src_planet.n_ships*0.25]
                     for n_ships in num_ships_options:
                         value = self.eval_action(game_state, src_planet, dest_planet, n_ships)
                         if value > best_value:

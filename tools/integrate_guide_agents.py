@@ -11,6 +11,48 @@ def slug(value):
     return re.sub('[^a-z0-9_]', '_', value.lower())
 
 
+def adapt_optimized_rhea(text):
+    text = text.replace('import games.planetwars.agents.evo.GameStateWrapper',
+                        'import games.planetwars.agents.guide.rhea.RheaRollout')
+    text = text.replace('import kotlin.math.roundToInt\n', '')
+    text = text.replace('    private var bestSolution: FloatArray? = null',
+                        '    internal var bestSolution: FloatArray? = null\n        private set')
+    text = text.replace('    private var mutationRate: Double = initialMutationRate',
+                        '    internal var mutationRate: Double = initialMutationRate\n        private set')
+    text = text.replace('    private val epsilon = 1e-7f', '''    private val epsilon = 1e-7f
+    internal var random: Random = Random.Default
+
+    init {
+        require(sequenceLength > 0)
+        require(populationSize >= 2)
+        require(generations >= 0)
+        require(eliteCount in 1..populationSize)
+        require(initialMutationRate in 0.0..1.0)
+    }
+
+    override fun prepareToPlayAs(player: Player, params: GameParams, opponent: String?): String {
+        bestSolution = null
+        mutationRate = initialMutationRate
+        return super.prepareToPlayAs(player, params, opponent)
+    }''')
+    text = text.replace('        val floatLength = sequenceLength * 2\n\n', '')
+    text = text.replace('        var topScore = evaluateFloatSequence(bestSolution!!, gameState.deepCopy())\n', '')
+    text = text.replace('            topScore = sorted.first().second\n', '')
+    text, replacements = re.subn(r'        // Decode the best solution into an action\n.*?'
+                                 r'        return Action\(player, source.id, target.id, ships\)',
+                                 '''        bestSolution = topSolution.copyOf()
+        return RheaRollout.decode(gameState, player, topSolution[0], topSolution[1])''',
+                                 text, count=1, flags=re.S)
+    if replacements != 1:
+        raise ValueError('Pinned optimized-rhea action block changed')
+    text = text.replace('Random.nextFloat()', 'random.nextFloat()')
+    text = text.replace('Random.nextDouble()', 'random.nextDouble()')
+    text = text.replace('.random()', '.random(random)')
+    text = text.replace('        val wrapper = GameStateWrapper(state, GameParams(), player)\n', '')
+    text = text.replace('    private fun evaluateFloatSequence(', '    internal fun evaluateFloatSequence(')
+    return text.replace('wrapper.runForwardModel(seq)', 'RheaRollout.score(state, params, player, seq)')
+
+
 def main():
     sources = json.loads((ROOT / 'third_party/guide_agents/sources.json').read_text())
     catalog = []
@@ -76,6 +118,8 @@ def main():
                 text = text.replace('adapter.getInternalState()', 'adapter.getGameState()')
             if path.name == 'ForwardModelAdapter.kt':
                 text = text.replace('import games.planetwars.agents.AbstractGameState', 'import games.planetwars.core.*\nimport games.planetwars.agents.AbstractGameState')
+            if label == 'optimized-rhea':
+                text = adapt_optimized_rhea(text)
             # Java cannot call Kotlin's default constructor argument after a callback was added.
             if path.suffix == '.java':
                 text = text.replace('new ForwardModel(sim, getParams())', 'new ForwardModel(sim, getParams(), null)')
@@ -94,6 +138,9 @@ def main():
             record.update(status='integrated', module='agents.imported.kanika.' + relative[:-3].replace('/', '.'))
         elif label in python_agents:
             target = BASE / 'python/agents/imported' / slug(owner) / path.name
+            if label == 'python-titan':
+                text = text.replace('int(src_planet.n_ships*0.5), int(src_planet.n_ships*0.25)',
+                                    'src_planet.n_ships*0.5, src_planet.n_ships*0.25')
             if label == 'policies':
                 # Exclude the unaudited policy from the shared working module.
                 selection = json.loads((ROOT / 'tools/guide-agent-selection.json').read_text())

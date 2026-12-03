@@ -10,3 +10,6 @@
 # Binary files should be left untouched
 *.jar           binary
 
+# Executed directly by Linux/Slurm, including checkouts made on Windows.
+*.sh            text eol=lf
+

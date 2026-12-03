@@ -4,9 +4,8 @@ package games.planetwars.agents.imported.aerika007.optimized_rhea
 
 import games.planetwars.agents.Action
 import games.planetwars.agents.PlanetWarsPlayer
-import games.planetwars.agents.evo.GameStateWrapper
+import games.planetwars.agents.guide.rhea.RheaRollout
 import games.planetwars.core.*
-import kotlin.math.roundToInt
 import kotlin.random.Random
 
 class RHEAAgent(
@@ -19,9 +18,26 @@ class RHEAAgent(
     private val useParallelEval: Boolean = true
 ) : PlanetWarsPlayer() {
 
-    private var bestSolution: FloatArray? = null
-    private var mutationRate: Double = initialMutationRate
+    internal var bestSolution: FloatArray? = null
+        private set
+    internal var mutationRate: Double = initialMutationRate
+        private set
     private val epsilon = 1e-7f
+    internal var random: Random = Random.Default
+
+    init {
+        require(sequenceLength > 0)
+        require(populationSize >= 2)
+        require(generations >= 0)
+        require(eliteCount in 1..populationSize)
+        require(initialMutationRate in 0.0..1.0)
+    }
+
+    override fun prepareToPlayAs(player: Player, params: GameParams, opponent: String?): String {
+        bestSolution = null
+        mutationRate = initialMutationRate
+        return super.prepareToPlayAs(player, params, opponent)
+    }
 
     override fun getAction(gameState: GameState): Action {
         val myPlanets = gameState.planets.filter { it.owner == player && it.transporter == null }
@@ -29,15 +45,12 @@ class RHEAAgent(
 
         if (myPlanets.isEmpty() || targetPlanets.isEmpty()) return Action.doNothing()
 
-        val floatLength = sequenceLength * 2
-
         // Seed/shift the solution
         bestSolution = when {
             bestSolution == null || !useShiftBuffer -> smartSeedSequence(myPlanets, targetPlanets, sequenceLength)
             else -> shiftAndMutate(bestSolution!!, mutationRate)
         }
 
-        var topScore = evaluateFloatSequence(bestSolution!!, gameState.deepCopy())
         var topSolution = bestSolution!!
 
         // Main evolutionary loop
@@ -55,26 +68,20 @@ class RHEAAgent(
             val sorted = evaluated.sortedByDescending { it.second }
             val elites = sorted.take(eliteCount).map { it.first.copyOf() }
             topSolution = elites.first()
-            topScore = sorted.first().second
             // Adaptive mutation: reduce as we converge
             mutationRate = (mutationRate * 0.98).coerceAtLeast(0.05)
         }
 
-        // Decode the best solution into an action
-        val fromIndex = ((topSolution[0] * myPlanets.size).roundToInt()).coerceIn(0, myPlanets.lastIndex)
-        val toIndex = ((topSolution[1] * targetPlanets.size).roundToInt()).coerceIn(0, targetPlanets.lastIndex)
-        val source = myPlanets.getOrNull(fromIndex) ?: myPlanets.first()
-        val target = targetPlanets.getOrNull(toIndex) ?: targetPlanets.first()
-        val ships = (source.nShips * 0.5).coerceAtLeast(1.0)
-        return Action(player, source.id, target.id, ships)
+        bestSolution = topSolution.copyOf()
+        return RheaRollout.decode(gameState, player, topSolution[0], topSolution[1])
     }
 
-    private fun randomFloatSequence(length: Int): FloatArray = FloatArray(length) { Random.nextFloat() }
+    private fun randomFloatSequence(length: Int): FloatArray = FloatArray(length) { random.nextFloat() }
 
     private fun mutateFloatSequence(seq: FloatArray, mutRate: Double): FloatArray {
         val out = FloatArray(seq.size)
         for (i in seq.indices) {
-            out[i] = if (Random.nextDouble() < mutRate) Random.nextFloat() else seq[i]
+            out[i] = if (random.nextDouble() < mutRate) random.nextFloat() else seq[i]
         }
         return out
     }
@@ -85,18 +92,18 @@ class RHEAAgent(
         for (i in 0 until seq.size - 2) {
             shifted[i] = seq[i + 2]
         }
-        shifted[seq.size - 2] = Random.nextFloat()
-        shifted[seq.size - 1] = Random.nextFloat()
+        shifted[seq.size - 2] = random.nextFloat()
+        shifted[seq.size - 1] = random.nextFloat()
         // Mutate
         for (i in shifted.indices) {
-            if (Random.nextDouble() < mutRate) shifted[i] = Random.nextFloat()
+            if (random.nextDouble() < mutRate) shifted[i] = random.nextFloat()
         }
         return shifted
     }
 
     private fun smartSeedSequence(myPlanets: List<Planet>, targetPlanets: List<Planet>, length: Int): FloatArray {
-        val fromIndex = myPlanets.indexOf(myPlanets.maxByOrNull { it.nShips } ?: myPlanets.random())
-        val toIndex = targetPlanets.indexOf(targetPlanets.minByOrNull { it.nShips } ?: targetPlanets.random())
+        val fromIndex = myPlanets.indexOf(myPlanets.maxByOrNull { it.nShips } ?: myPlanets.random(random))
+        val toIndex = targetPlanets.indexOf(targetPlanets.minByOrNull { it.nShips } ?: targetPlanets.random(random))
         val arr = FloatArray(length * 2)
         for (i in arr.indices step 2) {
             arr[i] = fromIndex / myPlanets.size.toFloat() + epsilon // avoid exact 0/1
@@ -104,15 +111,14 @@ class RHEAAgent(
         }
         // Some diversity: sprinkle in some randomness in the last third
         for (i in arr.size * 2 / 3 until arr.size) {
-            arr[i] = Random.nextFloat()
+            arr[i] = random.nextFloat()
         }
         return arr
     }
 
-    private fun evaluateFloatSequence(seq: FloatArray, state: GameState): Double {
-        val wrapper = GameStateWrapper(state, GameParams(), player)
+    internal fun evaluateFloatSequence(seq: FloatArray, state: GameState): Double {
         // Encourage planet ownership and penalize inaction
-        return wrapper.runForwardModel(seq) + 0.01 * seq.count { it > 0.5 }
+        return RheaRollout.score(state, params, player, seq) + 0.01 * seq.count { it > 0.5 }
     }
 
     override fun getAgentType(): String = "RHEA Agent (Optimized)"
