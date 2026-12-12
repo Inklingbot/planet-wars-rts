@@ -32,19 +32,30 @@ if [[ -n "${TOURNAMENT_MODULES:-}" ]]; then
     read -r -a MODULES <<< "$TOURNAMENT_MODULES"
     tournament_step module load "${MODULES[@]}"
 fi
-source .venv/bin/activate
-gradle_cache_dir=$(mktemp -d "${SLURM_TMPDIR:-${TMPDIR:-/tmp}}/guide-gradle.XXXXXXXX") || exit 1
-export GRADLE_USER_HOME="$gradle_cache_dir"
-bash gradlew --offline :app:shadowJar
-exec bash "$ROOT/scripts/run_guide_tournament.sh" "$1" \
-
-BASE_PYTHON=${TOURNAMENT_BASE_PYTHON:-python3}
-command -v "$BASE_PYTHON" >/dev/null || { echo "[setup] Python not found: $BASE_PYTHON" >&2; exit 1; }
 command -v "${JAVA_BIN:-java}" >/dev/null || { echo '[setup] Load Java 21 in the module section above' >&2; exit 1; }
 tournament_step "${JAVA_BIN:-java}" -version
 
-# All tasks share one versioned environment. The helper serializes creation/install.
-PYTHON_BIN=$(tournament_step "$BASE_PYTHON" -u "$ROOT/tools/setup_tournament_env.py" --root "$ROOT")
+# Compute nodes may have no internet. Prepare dependencies once on a login/build
+# node; never create environments, install packages, or rebuild the JAR here.
+PYTHON_BIN=${PYTHON_BIN:-"$ROOT/.venv/bin/python"}
+command -v "$PYTHON_BIN" >/dev/null || {
+    tournament_log "Python not found: $PYTHON_BIN. Prepare .venv on a login/build node or export PYTHON_BIN."
+    exit 1
+}
+tournament_log "SETUP checking prepared Python environment: $PYTHON_BIN (no installation)"
+if PYTHON_BIN=$(tournament_step "$PYTHON_BIN" -u -c '
+import sys
+if sys.version_info < (3, 10):
+    raise RuntimeError("Tournament requires Python 3.10 or newer")
+import sqlalchemy, trueskill, git, yaml, requests, websockets, pydantic, dotenv, numpy
+print(sys.executable)
+'); then
+    :
+else
+    status=$?
+    tournament_log "Python environment check failed. Install app/src/main/python/requirements.txt into the selected environment on a login/build node, then resubmit."
+    exit "$status"
+fi
 export PYTHON_BIN
 VIRTUAL_ENV=$(dirname -- "$(dirname -- "$PYTHON_BIN")")
 export VIRTUAL_ENV

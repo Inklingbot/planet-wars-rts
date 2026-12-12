@@ -1,11 +1,5 @@
-#!/bin/bash
-
-
+#!/usr/bin/env bash
 set -euo pipefail
-export PYTHON_BIN=/home/tesplin3/groups/grp_arg_codenames/nobackup/archive/planet-wars/planet-wars-rts/.venv/bin/python
-source .venv/bin/activate
-GRADLE_USER_HOME="$HOME/guide-gradle-seed"
-bash gradlew :app:shadowJar
 if [[ $# -lt 1 ]]; then
     echo "Usage: bash scripts/submit_guide_tournament.sh TOURNAMENT_DIR [sbatch resource/account options...]" >&2
     exit 2
@@ -13,6 +7,9 @@ fi
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 source "$ROOT/scripts/tournament_logging.sh"
 tournament_init_logging submit_guide_tournament.sh
+# Prepare this checkout's environment on the submitting (login/build) node.
+# sbatch --export=ALL passes the same interpreter to every compute task.
+export PYTHON_BIN="$ROOT/.venv/bin/python"
 SUBMIT_PYTHON=${TOURNAMENT_SUBMIT_PYTHON:-python3}
 DIRECTORY=$(tournament_step "$SUBMIT_PYTHON" -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "$1")
 shift
@@ -30,6 +27,11 @@ COMMAND=(sbatch --export=ALL --chdir="$ROOT" --array="0-$((SHARDS - 1))%$CONCURR
 if [[ ${DRY_RUN:-0} == 1 ]]; then
     printf '%q ' "${COMMAND[@]}"; printf '\n'
 else
+    [[ -x "$PYTHON_BIN" ]] || {
+        tournament_log "Python not found: $PYTHON_BIN. Create .venv on this login/build node before submitting."
+        exit 1
+    }
+    tournament_step "$PYTHON_BIN" -m pip install -r "$ROOT/app/src/main/python/requirements.txt"
     # sbatch --export=ALL must not inherit the login shell's stream-wrapper flag.
     # Every allocated task needs its own wrappers for its .out and .err files.
     unset TOURNAMENT_LOGGING_ACTIVE
