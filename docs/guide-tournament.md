@@ -11,7 +11,7 @@ git clone --branch feature/guide-tournament https://github.com/Inklingbot/planet
 cd planet-wars-rts
 ```
 
-Use Java 21 and Python 3.10+ with the repository requirements. No GPU is required. Build on the login/build node with network access, not independently in each array task:
+Use Java 21 and Python 3.10+ with the repository requirements. No GPU is required. Build the JAR and create the manifest once in a build/login session or allocated session where the required software is available, not independently in each array task:
 
 ```bash
 python3 -m venv .venv
@@ -40,28 +40,36 @@ Cloning carries source code, not local pilot results or ignored build artifacts.
 
 ## Submit with Slurm
 
-Create an environment script on the cluster if needed:
+The Slurm job sets up its Python environment **after allocation on the compute node**. No separate `tournament-env.sh` is needed or sourced. Put your site's Java/Python module-load commands in the marked section of `scripts/guide_tournament.slurm.sh`, or export `TOURNAMENT_MODULES` as a space-separated list of the real module names before submission. The job uses a login Bash shell to initialize the site's module command. No container is assumed.
+
+Once modules are loaded, the job uses `python3` (or `TOURNAMENT_BASE_PYTHON`) to create a virtual environment under ignored `build/tournament-envs/` and install `app/src/main/python/requirements.txt`. A shared OS lock serializes installation across array tasks; subsequent tasks check and reuse the ready environment. Different Python builds or requirements get separate environments. Interrupted installation is retried by the next task without marking the environment ready. Setup, pip output, and errors appear in the Slurm logs, followed by an explicit starting-tournament message.
+
+The submission helper needs only a standard-library Python on the login node, selectable via `TOURNAMENT_SUBMIT_PYTHON`; it does not need access to the compute-node virtual environment. The built JAR and manifest must already exist. The compute node needs access to PyPI or your configured pip mirror/wheel cache for the first setup. Site `PIP_INDEX_URL`, `PIP_FIND_LINKS`, and `PIP_NO_INDEX` settings are inherited. The clone, environment cache, and results must be on storage shared by the participating nodes.
 
 ```bash
-# Example contents of /absolute/path/tournament-env.sh:
-# module load <your-cluster-java21-module> <your-cluster-python-module>
-source /absolute/path/planet-wars-rts/.venv/bin/activate
-export PYTHON_BIN=/absolute/path/planet-wars-rts/.venv/bin/python
-```
-
-Use your actual module names. Load any modules required by the submission helper in your login shell too. No container is assumed.
-
-```bash
-export TOURNAMENT_ENV=/absolute/path/tournament-env.sh
 MAX_CONCURRENT=20 ARRAY_TASKS=256 bash scripts/submit_guide_tournament.sh \
     results/guide-tournament --time=04:00:00 --mem-per-cpu=4096M
 ```
 
 Append your site's `--account`/`--partition` options as needed. Defaults in the job script request one node, one task, one CPU, 4 GiB memory, and one hour. The example overrides wall time; calibrate it locally. `ARRAY_TASKS=1770` gives one pairing per task if your site permits that array size; 256 distributes pairings by index modulo 256. `MAX_CONCURRENT` caps running array elements. Each element runs its assigned games serially, with numerical-library threads constrained to one. The memory request covers the JVM heap plus Python servers/native overhead and must be measured during the pilot.
 
-Use `DRY_RUN=1` to print the submission command without submitting. The helper creates log directories before calling `sbatch`. Logs use `%A_%a` job/task identifiers. It never builds or installs packages on compute nodes. A shared filesystem with working advisory locks and atomic rename is required. Each game has an OS lock; overlapping jobs cannot overwrite its result. A locked game causes that worker to exit, rather than treating another worker's in-flight game as finished.
+Use `DRY_RUN=1` to print the submission command without submitting. The helper creates log directories before calling `sbatch`. Logs use `%A_%a` job/task identifiers. The job installs Python packages on the first compute-node setup and reuses them afterward; it never rebuilds the frozen JAR. A shared filesystem with working advisory locks and atomic rename is required. Each game has an OS lock; overlapping jobs cannot overwrite its result. A locked game causes that worker to exit, rather than treating another worker's in-flight game as finished.
 
 Cancellation or Slurm wall-time expiry leaves completed games intact. Submit the same command again to finish missing games. Changing shard count/concurrency is safe because ownership is by game ID. The supervisor cleans up child processes on SIGTERM. Every attempt has a separate working directory, preventing retries from loading partial RL weights and preserving failure logs/replays after node failures. Do not use node-local scratch as the sole results location.
+
+### Reading the job logs
+
+Both `slurm/<job>_<task>.out` and `.err` prefix each received line with a timestamp (including UTC offset), elapsed seconds since the launcher started, job/task IDs, and the stream name. Python runs unbuffered so its progress appears promptly. Launcher diagnostics go to `.err`; tournament progress goes to `.out`. Setup/pip diagnostics also go to `.err`, because setup's stdout is reserved for returning the environment's Python path.
+
+`ENTER` names the current shell script, its source path, working directory, and host. `START`/`END` show setup commands, their exit status, and duration. `EXEC` shows the exact command when a shell hands control to the next script or to Python; the shell is replaced so Slurm signals still reach the tournament supervisor. For example:
+
+```text
+[2026-12-11T15:00:00+0000] [+0s] [job=123 task=2] [stderr] [guide_tournament.slurm.sh] START python3 -u /repo/tools/setup_tournament_env.py --root /repo
+[2026-12-11T15:00:08+0000] [+8s] [job=123 task=2] [stderr] [guide_tournament.slurm.sh] END status=0 elapsed=8s python3 -u /repo/tools/setup_tournament_env.py --root /repo
+[2026-12-11T15:00:08+0000] [+8s] [job=123 task=2] [stderr] [run_guide_tournament.sh] EXEC (replacing shell) /repo/build/tournament-envs/.../bin/python -u /repo/tools/guide_tournament.py run ...
+```
+
+`submit_guide_tournament.sh` reports its login-node Python commands in the submitting terminal; the allocated job's log starts in `guide_tournament.slurm.sh`, then enters `run_guide_tournament.sh` and runs `tools/guide_tournament.py`. Timestamps describe when output is read, not simulation ticks; per-game subprocess logs remain in their attempt directories. After the final `EXEC`, Slurm records the Python process's exit status (there is no shell `END` message). Inspect it with `sacct -j <job-id> --format=JobID,State,ExitCode,Elapsed`.
 
 ## Results and rules
 
