@@ -1,5 +1,11 @@
-#!/usr/bin/env bash
+#!/bin/bash
+
+
 set -euo pipefail
+export PYTHON_BIN=/home/tesplin3/groups/grp_arg_codenames/nobackup/archive/planet-wars/planet-wars-rts/.venv/bin/python
+source .venv/bin/activate
+GRADLE_USER_HOME="$HOME/guide-gradle-seed"
+bash gradlew :app:shadowJar
 if [[ $# -lt 1 ]]; then
     echo "Usage: bash scripts/submit_guide_tournament.sh TOURNAMENT_DIR [sbatch resource/account options...]" >&2
     exit 2
