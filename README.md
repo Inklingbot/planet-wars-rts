@@ -16,10 +16,9 @@ To run headless games use the examples in the `games.planetwars.runners` package
 
 To run games with a GUI, use the `games.planetwars.view.RunVisualGame` class.
 
-The following features are ready for community testing:
-
-* containerised version (PodMan or Docker)
--- see [Submission Instructions](submit_entry.md) - updated with `Python` instructions.
+Legacy competition submission instructions and deployment files inherited from
+the upstream repository were removed for clarity. This fork's local tournament
+workflow is documented in the [guide tournament instructions](docs/guide-tournament.md).
 
 [//]: # (* [Python sample]&#40;app/src/main/python/client_server/game_agent_server.py&#41; )
 
@@ -210,12 +209,7 @@ extending the examples in the `games.planetwars.runners` package,
 if developing in Kotlin, Java or any JVM language.
 
 
-For competitions, deploy your agent to a Docker / PodMan
-container, and provide the link via the competition
-interface.  See  
-[Submission Instructions](submit_entry.md)
-for details, including how to run a Python agent with
-a trained neural network model.
+For local tournaments, follow the [guide tournament instructions](docs/guide-tournament.md).
 
 
 ## The codebase and philosophy
