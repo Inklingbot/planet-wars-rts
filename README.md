@@ -4,6 +4,8 @@ Verified imported bots are available through the [guide agent catalog](docs/guid
 
 For local pilots and resumable Slurm job arrays across the catalog, see the [guide tournament instructions](docs/guide-tournament.md).
 
+For launcher setup and sample commands, see the [scripts README](scripts/README.md).
+
 <img width="406" alt="image" src="https://github.com/user-attachments/assets/d70c0d2a-bd57-4795-9ec4-fb35a401f8f3" alt="QR Code" width="150" align="right"/>
 
 

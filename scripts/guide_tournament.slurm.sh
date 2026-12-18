@@ -32,8 +32,13 @@ if [[ -n "${TOURNAMENT_MODULES:-}" ]]; then
     read -r -a MODULES <<< "$TOURNAMENT_MODULES"
     tournament_step module load "${MODULES[@]}"
 fi
-command -v "${JAVA_BIN:-java}" >/dev/null || { echo '[setup] Load Java 21 in the module section above' >&2; exit 1; }
-tournament_step "${JAVA_BIN:-java}" -version
+command -v "${JAVA_BIN:-java}" >/dev/null || { tournament_log 'Java not found. Resubmit using submit_guide_tournament.sh to prepare Java 21.'; exit 1; }
+JAVA_VERSION=$("${JAVA_BIN:-java}" -version 2>&1) || { tournament_log "$JAVA_VERSION"; exit 1; }
+tournament_log "$JAVA_VERSION"
+if [[ ! $JAVA_VERSION =~ version[[:space:]]+\"([0-9]+) || ${BASH_REMATCH[1]:-0} -lt 21 ]]; then
+    tournament_log 'Java 21 or newer is required. Unset JAVA_BIN and resubmit using submit_guide_tournament.sh to let Gradle prepare Java 21.'
+    exit 1
+fi
 
 # Compute nodes may have no internet. Prepare dependencies once on a login/build
 # node; never create environments, install packages, or rebuild the JAR here.

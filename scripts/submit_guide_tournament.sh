@@ -32,6 +32,15 @@ else
         exit 1
     }
     tournament_step "$PYTHON_BIN" -m pip install -r "$ROOT/app/src/main/python/requirements.txt"
+    # Gradle resolves/downloads/extracts Java once on the login node. This task
+    # does not compile anything or modify the frozen tournament JAR.
+    if [[ -z "${JAVA_BIN:-}" ]]; then
+        tournament_step bash "$ROOT/gradlew" -p "$ROOT" --console=plain :app:writeTournamentJavaLauncher
+        IFS= read -r JAVA_BIN < "$ROOT/build/tournament-java.txt"
+        [[ -x "$JAVA_BIN" ]] || { tournament_log "Gradle returned an unusable Java executable: $JAVA_BIN"; exit 1; }
+        export JAVA_BIN
+    fi
+    tournament_log "SETUP exporting java=$JAVA_BIN"
     # sbatch --export=ALL must not inherit the login shell's stream-wrapper flag.
     # Every allocated task needs its own wrappers for its .out and .err files.
     unset TOURNAMENT_LOGGING_ACTIVE
