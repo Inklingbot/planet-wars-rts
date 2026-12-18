@@ -10,6 +10,8 @@ from dataclasses import asdict
 from agents.mcts_agent import MCTSAgent
 from client_server.game_agent_server import GameServerAgent
 from .config import MCTSConfig
+from .tactical import DeterministicTacticalPolicy, TacticalActionGenerator
+from .unbiased import UnbiasedActionGenerator
 from scoring.heuristics import default_mcts_evaluator
 
 
@@ -22,6 +24,8 @@ def main():
     parser.add_argument("--time-limit", type=float, default=0.05,
                         help="Soft search deadline in seconds per decision")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--action-generator", choices=("tactical", "unbiased"), default="tactical",
+                        help="Candidate actions for MCTS tree search and rollouts")
     parser.add_argument("--evaluator", help="Evaluator profile ID from heuristic_comparison.yaml")
     parser.add_argument("--evaluator-config", help="Optional evaluator profile YAML file")
     args = parser.parse_args()
@@ -44,7 +48,10 @@ def main():
     # configured constructor on that type so the server preserves this budget.
     class VisualMCTSAgent(MCTSAgent):
         def __init__(self):
-            super().__init__(config, evaluator=evaluator)
+            generator = (UnbiasedActionGenerator() if args.action_generator == "unbiased"
+                         else TacticalActionGenerator())
+            super().__init__(config, action_generator=generator, evaluator=evaluator,
+                             opponent_policy=DeterministicTacticalPolicy(evaluator=evaluator))
 
         def get_agent_type(self):
             name = super().get_agent_type()
@@ -60,6 +67,7 @@ def main():
             return action
 
     print(f"MCTS config: {config}", flush=True)
+    print(f"MCTS action generator: {args.action_generator} (opponent policy: tactical)", flush=True)
     print(f"MCTS evaluator: {evaluator_spec}", flush=True)
     asyncio.run(GameServerAgent(host="localhost", port=args.port, agent=VisualMCTSAgent()).start())
 

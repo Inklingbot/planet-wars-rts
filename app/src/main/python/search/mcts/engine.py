@@ -64,6 +64,8 @@ class SearchResult:
     depth_values: tuple[DepthStatistics, ...] = ()
     heuristic_action_values: tuple[HeuristicActionValue, ...] = ()
     heuristic_best_action: Action | None = None
+    tree_size: int = 1  # Includes the root; rollout states are not tree nodes.
+    nodes_expanded: int = 0  # New child nodes allocated during this search.
 
     def to_log_dict(self) -> dict:
         return {
@@ -72,6 +74,8 @@ class SearchResult:
             "deepestTreeTick": self.deepest_tree_tick,
             "deepestSimulatedTick": self.deepest_simulated_tick,
             "elapsedSeconds": self.elapsed_seconds,
+            "treeSize": self.tree_size,
+            "nodesExpanded": self.nodes_expanded,
             "rootActions": [
                 {"action": item.action.model_dump(mode="json", by_alias=True),
                  "visits": item.visits, "meanValue": item.mean_value, "prior": item.prior}
@@ -134,6 +138,7 @@ class MCTS:
                     if self.config.time_limit_seconds is not None else math.inf)
         root = _Node(state.model_copy(deep=True))
         completed = deepest_tree = deepest_simulated = 0
+        nodes_expanded = 0
         depth_visits: dict[int, int] = {}
         depth_totals: dict[int, float] = {}
         heuristic_values: list[HeuristicActionValue] = []
@@ -163,6 +168,7 @@ class MCTS:
                     child = _Node(next_state, action=action,
                                   prior=1 / (len(node.untried) + len(node.children) + 1))
                     node.children.append(child)
+                    nodes_expanded += 1
                     if node is root:
                         feature_fn = getattr(self.evaluator, "features", None)
                         features = feature_fn(next_state, player, params) if callable(feature_fn) else {}
@@ -218,4 +224,5 @@ class MCTS:
         return SearchResult(best.action if best else Action.do_nothing(), completed,
                             deepest_tree, deepest_simulated, time.perf_counter() - started, stats,
                             depth_stats, tuple(heuristic_values),
-                            heuristic_best.action if heuristic_best else None)
+                            heuristic_best.action if heuristic_best else None,
+                            tree_size=1 + nodes_expanded, nodes_expanded=nodes_expanded)

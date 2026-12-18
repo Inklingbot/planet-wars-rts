@@ -248,6 +248,25 @@ class TestSearch(unittest.TestCase):
         self.assertEqual(evaluator.evaluate.call_count, 4)
         self.assertEqual(result.root_actions[0].mean_value, .37)
 
+    def test_node_counts_exclude_revisits_and_rollouts(self):
+        class OnlyWait:
+            def generate(self, state, player, params):
+                return [Action.do_nothing()]
+
+        class WaitOpponent:
+            def choose(self, state, player, params):
+                return Action.do_nothing()
+
+        result = MCTS(MCTSConfig(iterations=4, tree_depth=1, rollout_depth=3),
+                      OnlyWait(), opponent_policy=WaitOpponent()).search(
+                          small_state(), P1, GameParams())
+        # Four iterations revisit the same depth-limited leaf: only one child
+        # is allocated, and rollout states never contribute to tree size.
+        self.assertEqual(result.nodes_expanded, 1)
+        self.assertEqual(result.tree_size, 2)
+        self.assertEqual(result.to_log_dict()["treeSize"], 2)
+        self.assertEqual(result.to_log_dict()["nodesExpanded"], 1)
+
     def test_elimination_win_overrides_custom_heuristic(self):
         class WaitOpponent:
             def choose(self, state, player, params):
@@ -314,6 +333,7 @@ class TestSearch(unittest.TestCase):
             result = MCTS(config).search(small_state(), P1, GameParams())
         self.assertEqual(result.iterations, 0)
         self.assertEqual(result.action, Action.do_nothing())
+        self.assertEqual((result.tree_size, result.nodes_expanded), (1, 0))
 
     def test_exploration_constant_changes_selection(self):
         from search.mcts.engine import _Node
@@ -331,6 +351,7 @@ class TestSearch(unittest.TestCase):
         state.game_tick = 11
         result = MCTS().search(state, P1, GameParams(max_ticks=10))
         self.assertEqual(result.iterations, 0)
+        self.assertEqual((result.tree_size, result.nodes_expanded), (1, 0))
 
     def test_opponent_uses_pre_step_state(self):
         state = small_state()

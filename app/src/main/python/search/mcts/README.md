@@ -58,6 +58,13 @@ iteration-limited searches; wall-clock limits can change completed iteration cou
 Search randomness resets at `prepare_to_play_as`. Simulation does not mutate input
 states or add to the forward model's live-game statistics.
 
+`tree_size` counts allocated tree nodes including the root. `nodes_expanded`
+counts newly allocated child nodes, excluding the root and all rollout states.
+Because each search builds a fresh tree, `tree_size == nodes_expanded + 1`.
+Revisiting a leaf at the depth cap does not allocate another node, so completed
+iterations can exceed nodes expanded. Replay logs expose these as `treeSize`
+and `nodesExpanded`.
+
 Before backpropagation, the engine assigns terminal wins/draws/losses values of
 1/0.5/0 from the searching player's perspective. Terminal states bypass the
 configured heuristic, including custom evaluators. The tactical opponent applies
@@ -153,6 +160,21 @@ its game index, while MCTS keeps the configured search seed.
 The example uses a smaller search budget than the engine defaults for quicker
 experimentation. Pure Python simulation and tactical sizing can dominate runtime;
 benchmark the intended map size and budget before using a strict decision deadline.
+
+To compare 100 iterations / 5 tree ticks / 10 rollout ticks against
+10 iterations / 20 tree ticks / 30 rollout ticks:
+
+```powershell
+python -u -m examples.mcts_duel --games 10 --workers 4
+```
+
+This runs five seeded maps on both sides using default game parameters (10
+planets, 2,000-tick limit), default MCTS policies and evaluation, seed 42, and no
+wall-clock cutoff. Each decision completes its full iteration budget. The stamped
+output directory under `log_data/mcts-evaluations/` includes metadata, full JSON
+replays, per-decision CSV metrics, per-game results, and `summary.json` containing
+decision-weighted averages. Maximum tree depth is a cap; the actual depth reached
+also depends on iterations and branching. `--max-ticks` can shorten smoke runs.
 
 ## Headed match against Better Random
 
