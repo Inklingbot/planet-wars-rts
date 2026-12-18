@@ -16,7 +16,7 @@ mkdir -p "$TEMP_ROOT/scripts" "$TEMP_ROOT/.venv/bin"
 cp "$ROOT/scripts/"{run_guide_tournament,submit_guide_tournament,tournament_logging}.sh "$TEMP_ROOT/scripts/"
 cat > "$TEMP_ROOT/java" <<'EOF'
 #!/usr/bin/env bash
-printf 'mock Java 21\n' >&2
+printf 'openjdk version "%s"\n' "${TEST_JAVA_VERSION:-21.0.1}" >&2
 EOF
 cat > "$TEMP_ROOT/.venv/bin/python" <<'EOF'
 #!/usr/bin/env bash
@@ -68,6 +68,14 @@ grep -q '\[run_guide_tournament.sh\] EXEC .*python -u .*guide_tournament.py run'
 [[ ! -e "$TEMP_ROOT/build/tournament-envs" ]]
 printf '%s\n' -u "$TEMP_ROOT/tools/guide_tournament.py" run results/example --shard-index 2 --shard-count 4 --java "$TEMP_ROOT/java" > "$TEMP_ROOT/expected-args.txt"
 diff -u "$TEMP_ROOT/expected-args.txt" "$TEMP_ROOT/worker-args.txt"
+
+# A successful `java -version` is not enough: reject Java 17 before Python runs.
+rm "$TEMP_ROOT/worker-args.txt"
+status=0
+TEST_JAVA_VERSION=17.0.1 bash "$ROOT/scripts/guide_tournament.slurm.sh" results/example 4 "$TEMP_ROOT" \
+    > "$TEMP_ROOT/java17.out" 2> "$TEMP_ROOT/java17.err" || status=$?
+[[ $status == 1 && ! -e "$TEMP_ROOT/worker-args.txt" ]]
+await_log "$TEMP_ROOT/java17.err" 'Java 21 or newer is required'
 
 status=0
 TEST_CHECK_EXIT=17 bash "$ROOT/scripts/guide_tournament.slurm.sh" results/example 4 "$TEMP_ROOT" \
@@ -141,6 +149,46 @@ TEST_PIP_EXIT=24 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP
 [[ $status == 24 ]]
 await_log "$TEMP_ROOT/pip-failure.err" 'EXIT status=24'
 [[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 1 ]]
+
+# Without an override, Gradle must provision Java and export its path to sbatch.
+cat > "$TEMP_ROOT/gradlew" <<'EOF'
+#!/usr/bin/env bash
+[[ $* == *:app:writeTournamentJavaLauncher* ]] || exit 96
+printf 'resolve\n' >> "$TEST_ROOT/gradle-calls.txt"
+[[ ${TEST_GRADLE_EXIT:-0} == 0 ]] || exit "$TEST_GRADLE_EXIT"
+mkdir -p "$TEST_ROOT/build"
+printf '%s\n' "$TEST_ROOT/java" > "$TEST_ROOT/build/tournament-java.txt"
+EOF
+unset JAVA_BIN
+# Preview must not invoke Gradle.
+DRY_RUN=1 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
+    bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
+    > "$TEMP_ROOT/java-dry.out" 2> "$TEMP_ROOT/java-dry.err"
+await_log "$TEMP_ROOT/java-dry.out" 'sbatch '
+[[ ! -e "$TEMP_ROOT/gradle-calls.txt" ]]
+
+cat > "$TEMP_ROOT/sbatch" <<'EOF'
+#!/usr/bin/env bash
+[[ ${TOURNAMENT_LOGGING_ACTIVE:-0} == 0 ]] || exit 93
+[[ $JAVA_BIN == "$TEST_ROOT/java" ]] || exit 97
+printf 'submit\n' >> "$TEST_ROOT/sbatch-calls.txt"
+printf 'Submitted batch job 123\n'
+EOF
+TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
+    bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
+    > "$TEMP_ROOT/java-submit.out" 2> "$TEMP_ROOT/java-submit.err"
+await_log "$TEMP_ROOT/java-submit.out" 'Submitted batch job 123'
+[[ $(wc -l < "$TEMP_ROOT/gradle-calls.txt") -eq 1 ]]
+[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 2 ]]
+
+# A toolchain resolution failure must not submit an allocation.
+status=0
+TEST_GRADLE_EXIT=25 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
+    bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
+    > "$TEMP_ROOT/java-failure.out" 2> "$TEMP_ROOT/java-failure.err" || status=$?
+[[ $status == 25 ]]
+await_log "$TEMP_ROOT/java-failure.err" 'EXIT status=25'
+[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 2 ]]
 
 # Keep the final line of a tool that exits without writing a newline.
 bash -c 'source "$1"; tournament_init_logging test; printf partial' \

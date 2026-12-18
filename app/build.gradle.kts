@@ -142,3 +142,16 @@ tasks.register("writeGuideClasspath") {
         rootProject.layout.buildDirectory.file("guide-classpath.txt").get().asFile.writeText(sourceSets["main"].runtimeClasspath.asPath)
     }
 }
+
+// Resolve/install Java without compiling or changing a frozen tournament JAR.
+tasks.register("writeTournamentJavaLauncher") {
+    val launcher = javaToolchains.launcherFor {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+    val pathFile = rootProject.layout.buildDirectory.file("tournament-java.txt")
+    doLast {
+        val output = pathFile.get().asFile
+        output.parentFile.mkdirs()
+        output.writeText(launcher.get().executablePath.asFile.absolutePath + "\n")
+    }
+}
