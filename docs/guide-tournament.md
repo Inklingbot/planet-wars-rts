@@ -59,6 +59,14 @@ Use `DRY_RUN=1` to print the submission command without installing packages or s
 
 Cancellation or Slurm wall-time expiry leaves completed games intact. Submit the same command again to finish missing games. Changing shard count/concurrency is safe because ownership is by game ID. The supervisor cleans up child processes on SIGTERM. Every attempt has a separate working directory, preventing retries from loading partial RL weights and preserving failure logs/replays after node failures. Do not use node-local scratch as the sole results location.
 
+If a worker reports `Code or JAR differs from the frozen schedule`, inspect the differences without running games or changing files:
+
+```bash
+.venv/bin/python tools/check_tournament_artifacts.py results/guide-tournament
+```
+
+The report lists a changed/missing JAR and changed/added/missing Python sources. Supply `--jar` if the run uses a custom JAR. Shell launcher edits and installed packages are not included in this artifact comparison. Restore the original JAR/source files to resume an existing tournament. If you intend to use changed artifacts, create a new tournament directory with the intended planning options. Do not rewrite an existing manifest to make mismatches pass; completed results refer to its original hash.
+
 ### Reading the job logs
 
 Both `slurm/<job>_<task>.out` and `.err` prefix each received line with a timestamp (including UTC offset), elapsed seconds since the launcher started, job/task IDs, and the stream name. Python runs unbuffered so its progress appears promptly. Launcher diagnostics go to `.err`; tournament progress goes to `.out`. Dependency-check diagnostics also go to `.err`, because the check's stdout is reserved for returning the selected Python path.
