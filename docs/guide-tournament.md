@@ -79,7 +79,7 @@ Both `slurm/<job>_<task>.out` and `.err` prefix each received line with a timest
 [2026-12-11T15:00:02+0000] [+2s] [job=123 task=2] [stderr] [run_guide_tournament.sh] EXEC (replacing shell) /repo/.venv/bin/python -u /repo/tools/guide_tournament.py run ...
 ```
 
-`submit_guide_tournament.sh` reports its login-node Python commands in the submitting terminal; the allocated job's log starts in `guide_tournament.slurm.sh`, then enters `run_guide_tournament.sh` and runs `tools/guide_tournament.py`. Timestamps describe when output is read, not simulation ticks; per-game subprocess logs remain in their attempt directories. After the final `EXEC`, Slurm records the Python process's exit status (there is no shell `END` message). Inspect it with `sacct -j <job-id> --format=JobID,State,ExitCode,Elapsed`.
+`submit_guide_tournament.sh` keeps login-node setup output quiet and prints only Slurm's `Submitted batch job JOB_ID` response on success. If setup or submission fails, it prints the captured diagnostics to stderr and preserves the failing exit status. Dry-run mode prints only the submission command. No asynchronous terminal log readers are started by the submission helper. The allocated job's log starts in `guide_tournament.slurm.sh`, then enters `run_guide_tournament.sh` and runs `tools/guide_tournament.py`. Timestamps describe when output is read, not simulation ticks; per-game subprocess logs remain in their attempt directories. After the final `EXEC`, Slurm records the Python process's exit status (there is no shell `END` message). Inspect it with `sacct -j <job-id> --format=JobID,State,ExitCode,Elapsed`.
 
 ## Results and rules
 

@@ -22,6 +22,11 @@ the frozen schedule. The submission helper resolves Java without rebuilding it.
 
 ## Submit to Slurm
 
+Submission stays quiet during setup and prints only `Submitted batch job JOB_ID`
+on success. If setup or submission fails, it prints the captured diagnostics to
+stderr and exits with a nonzero status. Worker `.out` and `.err` logging is
+unchanged. Dry-run mode prints only the command it would submit.
+
 ```bash
 bash scripts/submit_guide_tournament.sh results/guide-tournament
 

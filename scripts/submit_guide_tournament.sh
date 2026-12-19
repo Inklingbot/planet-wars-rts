@@ -6,7 +6,21 @@ if [[ $# -lt 1 ]]; then
 fi
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 source "$ROOT/scripts/tournament_logging.sh"
-tournament_init_logging submit_guide_tournament.sh
+# Keep login-node setup quiet. Use a regular file rather than asynchronous
+# stream readers so nothing prints after the shell prompt returns.
+TOURNAMENT_LOG_SCRIPT=submit_guide_tournament.sh
+SUBMIT_LOG=$(mktemp)
+exec 3>&1 4>&2
+submission_finish() {
+    local status=$1
+    if (( status != 0 )); then
+        printf 'Tournament submission failed (exit %s):\n' "$status" >&4
+        cat -- "$SUBMIT_LOG" >&4
+    fi
+    rm -f -- "$SUBMIT_LOG"
+}
+trap 'submission_finish "$?"' EXIT
+exec > "$SUBMIT_LOG" 2>&1
 # Prepare this checkout's environment on the submitting (login/build) node.
 # sbatch --export=ALL passes the same interpreter to every compute task.
 export PYTHON_BIN="$ROOT/.venv/bin/python"
@@ -25,7 +39,7 @@ COMMAND=(sbatch --export=ALL --chdir="$ROOT" --array="0-$((SHARDS - 1))%$CONCURR
     --output="$DIRECTORY/slurm/%A_%a.out" --error="$DIRECTORY/slurm/%A_%a.err"
     "$@" "$ROOT/scripts/guide_tournament.slurm.sh" "$DIRECTORY" "$SHARDS" "$ROOT")
 if [[ ${DRY_RUN:-0} == 1 ]]; then
-    printf '%q ' "${COMMAND[@]}"; printf '\n'
+    printf '%q ' "${COMMAND[@]}" >&3; printf '\n' >&3
 else
     [[ -x "$PYTHON_BIN" ]] || {
         tournament_log "Python not found: $PYTHON_BIN. Create .venv on this login/build node before submitting."
@@ -44,5 +58,6 @@ else
     # sbatch --export=ALL must not inherit the login shell's stream-wrapper flag.
     # Every allocated task needs its own wrappers for its .out and .err files.
     unset TOURNAMENT_LOGGING_ACTIVE
-    tournament_step "${COMMAND[@]}"
+    SUBMISSION=$(tournament_step "${COMMAND[@]}")
+    printf '%s\n' "$SUBMISSION" >&3
 fi

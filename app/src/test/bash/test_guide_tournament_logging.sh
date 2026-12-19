@@ -129,15 +129,15 @@ TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
     bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
     > "$TEMP_ROOT/submit.out" 2> "$TEMP_ROOT/submit.err"
 await_log "$TEMP_ROOT/submit.out" 'Submitted batch job 123'
-await_log "$TEMP_ROOT/submit.err" 'EXIT status=0'
-grep -q '\[submit_guide_tournament.sh\] START .*submit-python -c' "$TEMP_ROOT/submit.err"
-grep -q '\[submit_guide_tournament.sh\] START .*\.venv/bin/python -m pip install -r' "$TEMP_ROOT/submit.err"
+[[ $(cat "$TEMP_ROOT/submit.out") == 'Submitted batch job 123' ]]
+[[ ! -s "$TEMP_ROOT/submit.err" ]]
 
 # A dry run installs nothing and submits nothing.
 DRY_RUN=1 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
     bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
     > "$TEMP_ROOT/dry.out" 2> "$TEMP_ROOT/dry.err"
 await_log "$TEMP_ROOT/dry.out" 'sbatch '
+[[ ! -s "$TEMP_ROOT/dry.err" ]]
 [[ $(wc -l < "$TEMP_ROOT/pip-calls.txt") -eq 1 ]]
 [[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 1 ]]
 
@@ -147,7 +147,9 @@ TEST_PIP_EXIT=24 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP
     bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
     > "$TEMP_ROOT/pip-failure.out" 2> "$TEMP_ROOT/pip-failure.err" || status=$?
 [[ $status == 24 ]]
-await_log "$TEMP_ROOT/pip-failure.err" 'EXIT status=24'
+grep -q 'Tournament submission failed (exit 24)' "$TEMP_ROOT/pip-failure.err"
+grep -q 'mock requirements installation' "$TEMP_ROOT/pip-failure.err"
+[[ ! -s "$TEMP_ROOT/pip-failure.out" ]]
 [[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 1 ]]
 
 # Without an override, Gradle must provision Java and export its path to sbatch.
@@ -178,6 +180,8 @@ TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
     bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
     > "$TEMP_ROOT/java-submit.out" 2> "$TEMP_ROOT/java-submit.err"
 await_log "$TEMP_ROOT/java-submit.out" 'Submitted batch job 123'
+[[ $(cat "$TEMP_ROOT/java-submit.out") == 'Submitted batch job 123' ]]
+[[ ! -s "$TEMP_ROOT/java-submit.err" ]]
 [[ $(wc -l < "$TEMP_ROOT/gradle-calls.txt") -eq 1 ]]
 [[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 2 ]]
 
@@ -187,8 +191,23 @@ TEST_GRADLE_EXIT=25 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$T
     bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
     > "$TEMP_ROOT/java-failure.out" 2> "$TEMP_ROOT/java-failure.err" || status=$?
 [[ $status == 25 ]]
-await_log "$TEMP_ROOT/java-failure.err" 'EXIT status=25'
+grep -q 'Tournament submission failed (exit 25)' "$TEMP_ROOT/java-failure.err"
+[[ ! -s "$TEMP_ROOT/java-failure.out" ]]
 [[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 2 ]]
+
+# Slurm rejection reports diagnostics and preserves the nonzero exit status.
+cat > "$TEMP_ROOT/sbatch" <<'EOF'
+#!/usr/bin/env bash
+printf 'sbatch: error: Invalid account\n' >&2
+exit 26
+EOF
+status=0
+JAVA_BIN="$TEMP_ROOT/java" TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
+    bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
+    > "$TEMP_ROOT/sbatch-failure.out" 2> "$TEMP_ROOT/sbatch-failure.err" || status=$?
+[[ $status == 26 && ! -s "$TEMP_ROOT/sbatch-failure.out" ]]
+grep -q 'Tournament submission failed (exit 26)' "$TEMP_ROOT/sbatch-failure.err"
+grep -q 'sbatch: error: Invalid account' "$TEMP_ROOT/sbatch-failure.err"
 
 # Keep the final line of a tool that exits without writing a newline.
 bash -c 'source "$1"; tournament_init_logging test; printf partial' \
