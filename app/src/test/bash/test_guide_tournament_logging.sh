@@ -14,14 +14,15 @@ cleanup() {
 trap cleanup EXIT
 mkdir -p "$TEMP_ROOT/scripts" "$TEMP_ROOT/.venv/bin"
 cp "$ROOT/scripts/"{run_guide_tournament,submit_guide_tournament,tournament_logging}.sh "$TEMP_ROOT/scripts/"
+cp "$ROOT/scripts/merge_guide_tournament.slurm.sh" "$TEMP_ROOT/scripts/"
 cat > "$TEMP_ROOT/java" <<'EOF'
 #!/usr/bin/env bash
 printf 'openjdk version "%s"\n' "${TEST_JAVA_VERSION:-21.0.1}" >&2
 EOF
 cat > "$TEMP_ROOT/.venv/bin/python" <<'EOF'
 #!/usr/bin/env bash
-if [[ $1 == -m && $2 == pip && $3 == install && $4 == -r ]]; then
-    [[ $5 == "$TEST_ROOT/app/src/main/python/requirements.txt" ]] || exit 94
+if [[ $1 == -m && $2 == pip && $3 == --disable-pip-version-check && $4 == install && $5 == --no-input && $6 == -r ]]; then
+    [[ $7 == "$TEST_ROOT/app/src/main/python/requirements.txt" ]] || exit 94
     printf 'install\n' >> "$TEST_ROOT/pip-calls.txt"
     printf 'mock requirements installation\n'
     exit "${TEST_PIP_EXIT:-0}"
@@ -31,6 +32,11 @@ if [[ $1 == -u && $2 == -c ]]; then
     [[ ${TEST_CHECK_EXIT:-0} == 0 ]] || exit "$TEST_CHECK_EXIT"
     printf '%s\n' "$0"
     exit 0
+fi
+if [[ $1 == -u && $2 == "$TEST_ROOT/tools/guide_tournament.py" && $3 == aggregate ]]; then
+    [[ $4 == "$TEST_ROOT/results" && -e "$4/.aggregate.lock" ]] || exit 98
+    printf 'Completed: 2; remaining: 0\n'
+    exit "${TEST_MERGE_EXIT:-0}"
 fi
 [[ $1 == -u && $2 == "$TEST_ROOT/tools/guide_tournament.py" && $3 == run ]] || exit 91
 [[ $VIRTUAL_ENV == "$(dirname -- "$(dirname -- "$0")")" && $PYTHONUNBUFFERED == 1 ]] || exit 92
@@ -122,15 +128,27 @@ cat > "$TEMP_ROOT/sbatch" <<'EOF'
 [[ ${TOURNAMENT_LOGGING_ACTIVE:-0} == 0 ]] || exit 93
 [[ $PYTHON_BIN == "$TEST_ROOT/.venv/bin/python" && -s "$TEST_ROOT/pip-calls.txt" ]] || exit 95
 printf 'submit\n' >> "$TEST_ROOT/sbatch-calls.txt"
-printf 'Submitted batch job 123\n'
+printf '%s\n' "$*" >> "$TEST_ROOT/sbatch-args.txt"
+if [[ $* == *--dependency=* ]]; then
+    [[ $* == *--dependency=afterany:123* && $* != *--array=* ]] || exit 99
+    [[ $* == *merge_guide_tournament.slurm.sh* && $* == *merge-%j.out* ]] || exit 100
+    printf '124\n'
+else
+    [[ $* == *--array=* && $* == *--parsable* ]] || exit 101
+    printf '123;test-cluster\n'
+fi
 EOF
 chmod +x "$TEMP_ROOT/submit-python" "$TEMP_ROOT/sbatch"
 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
     bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
     > "$TEMP_ROOT/submit.out" 2> "$TEMP_ROOT/submit.err"
 await_log "$TEMP_ROOT/submit.out" 'Submitted batch job 123'
-[[ $(cat "$TEMP_ROOT/submit.out") == 'Submitted batch job 123' ]]
+[[ $(cat "$TEMP_ROOT/submit.out") == $'Submitted batch job 123 (tournament array)\nSubmitted batch job 124 (merge after array 123)' ]]
 [[ ! -s "$TEMP_ROOT/submit.err" ]]
+SUBMIT_LOGS=("$TEMP_ROOT/build/submission-logs/"*.log)
+[[ ${#SUBMIT_LOGS[@]} == 1 ]]
+grep -q 'START .*pip .*install' "${SUBMIT_LOGS[0]}"
+grep -q 'dependency=afterany:123' "${SUBMIT_LOGS[0]}"
 
 # A dry run installs nothing and submits nothing.
 DRY_RUN=1 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
@@ -139,7 +157,8 @@ DRY_RUN=1 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$
 await_log "$TEMP_ROOT/dry.out" 'sbatch '
 [[ ! -s "$TEMP_ROOT/dry.err" ]]
 [[ $(wc -l < "$TEMP_ROOT/pip-calls.txt") -eq 1 ]]
-[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 1 ]]
+[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 2 ]]
+grep -q 'dependency=afterany:ARRAY_JOB_ID' "$TEMP_ROOT/dry.out"
 
 # A failed installation must stop submission and preserve pip's exit status.
 status=0
@@ -149,8 +168,9 @@ TEST_PIP_EXIT=24 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP
 [[ $status == 24 ]]
 grep -q 'Tournament submission failed (exit 24)' "$TEMP_ROOT/pip-failure.err"
 grep -q 'mock requirements installation' "$TEMP_ROOT/pip-failure.err"
+grep -q 'Submission log: .*build/submission-logs/submit\.' "$TEMP_ROOT/pip-failure.err"
 [[ ! -s "$TEMP_ROOT/pip-failure.out" ]]
-[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 1 ]]
+[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 2 ]]
 
 # Without an override, Gradle must provision Java and export its path to sbatch.
 cat > "$TEMP_ROOT/gradlew" <<'EOF'
@@ -174,16 +194,23 @@ cat > "$TEMP_ROOT/sbatch" <<'EOF'
 [[ ${TOURNAMENT_LOGGING_ACTIVE:-0} == 0 ]] || exit 93
 [[ $JAVA_BIN == "$TEST_ROOT/java" ]] || exit 97
 printf 'submit\n' >> "$TEST_ROOT/sbatch-calls.txt"
-printf 'Submitted batch job 123\n'
+printf '%s\n' "$*" >> "$TEST_ROOT/sbatch-args.txt"
+if [[ $* == *--dependency=* ]]; then
+    [[ $* == *--dependency=afterany:123* && $* != *--array=* ]] || exit 99
+    printf '124\n'
+else
+    printf '123\n'
+fi
 EOF
 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
-    bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
+    bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example --account=test --partition=cpu --time=02:00:00 \
     > "$TEMP_ROOT/java-submit.out" 2> "$TEMP_ROOT/java-submit.err"
 await_log "$TEMP_ROOT/java-submit.out" 'Submitted batch job 123'
-[[ $(cat "$TEMP_ROOT/java-submit.out") == 'Submitted batch job 123' ]]
+[[ $(cat "$TEMP_ROOT/java-submit.out") == $'Submitted batch job 123 (tournament array)\nSubmitted batch job 124 (merge after array 123)' ]]
 [[ ! -s "$TEMP_ROOT/java-submit.err" ]]
 [[ $(wc -l < "$TEMP_ROOT/gradle-calls.txt") -eq 1 ]]
-[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 2 ]]
+[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 4 ]]
+grep -- '--dependency=' "$TEMP_ROOT/sbatch-args.txt" | grep -q -- '--account=test --partition=cpu --time=02:00:00'
 
 # A toolchain resolution failure must not submit an allocation.
 status=0
@@ -193,7 +220,7 @@ TEST_GRADLE_EXIT=25 TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$T
 [[ $status == 25 ]]
 grep -q 'Tournament submission failed (exit 25)' "$TEMP_ROOT/java-failure.err"
 [[ ! -s "$TEMP_ROOT/java-failure.out" ]]
-[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 2 ]]
+[[ $(wc -l < "$TEMP_ROOT/sbatch-calls.txt") -eq 4 ]]
 
 # Slurm rejection reports diagnostics and preserves the nonzero exit status.
 cat > "$TEMP_ROOT/sbatch" <<'EOF'
@@ -208,6 +235,43 @@ JAVA_BIN="$TEMP_ROOT/java" TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" P
 [[ $status == 26 && ! -s "$TEMP_ROOT/sbatch-failure.out" ]]
 grep -q 'Tournament submission failed (exit 26)' "$TEMP_ROOT/sbatch-failure.err"
 grep -q 'sbatch: error: Invalid account' "$TEMP_ROOT/sbatch-failure.err"
+
+# If only the dependent submission fails, the array remains queued and its ID
+# is printed with an explicit warning so the user does not submit it twice.
+cat > "$TEMP_ROOT/sbatch" <<'EOF'
+#!/usr/bin/env bash
+if [[ $* == *--dependency=* ]]; then
+    printf 'sbatch: error: merge rejected\n' >&2
+    exit 27
+fi
+printf '123\n'
+EOF
+status=0
+JAVA_BIN="$TEMP_ROOT/java" TOURNAMENT_SUBMIT_PYTHON="$TEMP_ROOT/submit-python" PATH="$TEMP_ROOT:$PATH" \
+    bash "$TEMP_ROOT/scripts/submit_guide_tournament.sh" results/example \
+    > "$TEMP_ROOT/merge-submit-failure.out" 2> "$TEMP_ROOT/merge-submit-failure.err" || status=$?
+[[ $status == 27 ]]
+[[ $(cat "$TEMP_ROOT/merge-submit-failure.out") == 'Submitted batch job 123 (tournament array)' ]]
+grep -q 'Tournament array 123 is already queued' "$TEMP_ROOT/merge-submit-failure.err"
+grep -q 'merge rejected' "$TEMP_ROOT/merge-submit-failure.err"
+
+# The merge worker runs only aggregation, under a lock, and propagates failure.
+cat > "$TEMP_ROOT/flock" <<'EOF'
+#!/usr/bin/env bash
+[[ $* == '-x 9' ]] || exit 102
+printf 'locked\n' >> "$TEST_ROOT/flock-calls.txt"
+EOF
+chmod +x "$TEMP_ROOT/flock"
+PATH="$TEMP_ROOT:$PATH" PYTHON_BIN="$TEMP_ROOT/.venv/bin/python" \
+    bash "$ROOT/scripts/merge_guide_tournament.slurm.sh" "$TEMP_ROOT/results" "$TEMP_ROOT" \
+    > "$TEMP_ROOT/merge.out" 2> "$TEMP_ROOT/merge.err"
+await_log "$TEMP_ROOT/merge.out" 'Completed: 2; remaining: 0'
+grep -q 'locked' "$TEMP_ROOT/flock-calls.txt"
+status=0
+TEST_MERGE_EXIT=28 PATH="$TEMP_ROOT:$PATH" PYTHON_BIN="$TEMP_ROOT/.venv/bin/python" \
+    bash "$ROOT/scripts/merge_guide_tournament.slurm.sh" "$TEMP_ROOT/results" "$TEMP_ROOT" \
+    > "$TEMP_ROOT/merge-failure.out" 2> "$TEMP_ROOT/merge-failure.err" || status=$?
+[[ $status == 28 ]]
 
 # Keep the final line of a tool that exits without writing a newline.
 bash -c 'source "$1"; tournament_init_logging test; printf partial' \
