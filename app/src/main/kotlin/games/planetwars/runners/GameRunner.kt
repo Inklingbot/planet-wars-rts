@@ -45,7 +45,7 @@ data class GameRunner(
                 Player.Player2 to agent2.getAction(forwardModel.state.deepCopy()),
             )
             forwardModel.step(actions)
-            observe { advanced(forwardModel.state.deepCopy()) }
+            observe { advanced(forwardModel.state.deepCopy(), actions) }
         }
         finishObservation(aborted = false)
         return forwardModel
@@ -73,7 +73,7 @@ data class GameRunner(
             Player.Player2 to agent2.getAction(forwardModel.state),
         )
         forwardModel.step(actions)
-        observe { advanced(forwardModel.state.deepCopy()) }
+        observe { advanced(forwardModel.state.deepCopy(), actions) }
         if (forwardModel.isTerminal()) finishObservation(aborted = false)
         return forwardModel
     }

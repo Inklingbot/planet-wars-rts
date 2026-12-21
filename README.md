@@ -6,6 +6,9 @@ For local pilots and resumable Slurm job arrays across the catalog, see the [gui
 
 For launcher setup and sample commands, see the [scripts README](scripts/README.md).
 
+To rewind saved games and inspect heuristic histories and advantage bars, see
+the [game reviewer](docs/GAME_REVIEW.md).
+
 <img width="406" alt="image" src="https://github.com/user-attachments/assets/d70c0d2a-bd57-4795-9ec4-fb35a401f8f3" alt="QR Code" width="150" align="right"/>
 
 

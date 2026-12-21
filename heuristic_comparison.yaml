@@ -1,0 +1,17 @@
+comparison:
+  A: ship_advantage
+  B: three_factor_advantage
+evaluators:
+  ship_advantage:
+    type: ship_advantage
+    label: Ship Advantage
+  three_factor_advantage:
+    type: three_factor_advantage
+    label: Three-Factor Advantage
+    weights:
+      ships: 0.3
+      planets: 0.4
+      growth: 0.3
+  mcts_board_strength:
+    type: mcts_board_strength
+    label: MCTS Board Strength

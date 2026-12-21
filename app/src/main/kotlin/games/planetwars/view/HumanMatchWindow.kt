@@ -58,6 +58,13 @@ class HumanMatchWindow(
             }, BorderLayout.NORTH)
             add(status, BorderLayout.CENTER)
             add(scorePanel, BorderLayout.SOUTH)
+            add(JButton("Review game…").apply {
+                addActionListener {
+                    playback.pause()
+                    refreshPlaybackControls()
+                    ReplayWindow().show(comparison.display.logPath?.let { java.io.File(it) }?.takeIf { it.exists() })
+                }
+            }, BorderLayout.EAST)
         }
         frame.add(heading, BorderLayout.NORTH)
         board.background = Color.BLACK

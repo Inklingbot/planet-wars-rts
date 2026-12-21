@@ -164,7 +164,7 @@ class HumanMatchSession(
             val next = ForwardModel(previous.state.deepCopy(), params)
             next.step(mapOf(Player.Player1 to own, Player.Player2 to other))
             model = next
-            observe { advanced(next.state.deepCopy()) }
+            observe { advanced(next.state.deepCopy(), mapOf(Player.Player1 to own, Player.Player2 to other)) }
             if (next.isTerminal()) {
                 endObservation(aborted = false)
                 val cleanup = runCatching { ai.processGameOver(next.state.deepCopy()) }

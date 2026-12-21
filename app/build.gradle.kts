@@ -128,6 +128,12 @@ tasks.register<JavaExec>("runHumanGame") {
     classpath = sourceSets["main"].runtimeClasspath
 }
 
+tasks.register<JavaExec>("runReplayGame") {
+    workingDir = rootProject.projectDir
+    mainClass.set("games.planetwars.view.RunReplayGameKt")
+    classpath = sourceSets["main"].runtimeClasspath
+}
+
 tasks.register<JavaExec>("runGuideAgents") {
     workingDir = rootProject.projectDir
     mainClass.set("games.planetwars.runners.RunGuideAgentsKt")

@@ -102,6 +102,12 @@ retains fractional counts, with amounts below its precision shown as `<0.0001`.
 
 ## Heuristic comparison and history
 
+Use **Review game** to pause playback and open the current recorded game in a
+separate reviewer. It supports rewinding, timeline scrubbing, heuristic history,
+and a red/blue advantage bar. Reopen the file to see newly recorded ticks.
+See [Game review](../../../../../../../docs/GAME_REVIEW.md) for the standalone
+launcher and offline scoring cache.
+
 The score panel compares ship advantage with three-factor advantage (ships,
 ownership of all planets, and growth) for both teams by default.
 Start the separate scoring service on port 8766:

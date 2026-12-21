@@ -1,5 +1,6 @@
 package games.planetwars.scoring
 
+import games.planetwars.agents.Action
 import games.planetwars.core.*
 import kotlinx.serialization.json.*
 import java.io.File
@@ -110,7 +111,10 @@ class ComparisonTelemetry(
     override fun started(params: GameParams, player1: String, player2: String, state: GameState) {
         if (closed) return
         val id = UUID.randomUUID().toString()
-        val filename = Instant.now().toString().replace(':', '-') + "_$id.jsonl"
+        fun filenamePlayer(name: String) = name.replace(Regex("[^A-Za-z0-9_-]+"), "-")
+            .trim('-', '_').take(48).ifEmpty { "Player" }
+        val matchup = "${filenamePlayer(player1)}-vs-${filenamePlayer(player2)}"
+        val filename = Instant.now().toString().replace(':', '-') + "_${matchup}_$id.jsonl"
         val trace = Trace(id, json.encodeToJsonElement(GameParams.serializer(), params).jsonObject,
             if (loggingEnabled) File(logDirectory, filename) else null)
         current = trace
@@ -133,7 +137,11 @@ class ComparisonTelemetry(
 
     override fun advanced(state: GameState) { current?.let { record(it, state) } }
 
-    private fun record(trace: Trace, state: GameState) {
+    override fun advanced(state: GameState, actions: Map<Player, Action>) {
+        current?.let { record(it, state, actions.toMap()) }
+    }
+
+    private fun record(trace: Trace, state: GameState, actions: Map<Player, Action>? = null) {
         val copy: GameState
         synchronized(trace) {
             if (closed || trace.ended || state.gameTick <= trace.boardTick) return
@@ -146,6 +154,14 @@ class ComparisonTelemetry(
                 put("tick", copy.gameTick)
                 put("state", json.encodeToJsonElement(GameState.serializer(), copy))
                 put("stats", matchStats(copy))
+                actions?.let {
+                    put("actionTick", copy.gameTick - 1)
+                    put("actions", buildJsonObject {
+                        it.forEach { (player, action) ->
+                            put(player.name, json.encodeToJsonElement(Action.serializer(), action))
+                        }
+                    })
+                }
             })
             val offset = append(trace, record)
             // Keep just an offset when durable storage works, not whole old boards in RAM.
