@@ -33,12 +33,12 @@ export PYTHON_BIN="$ROOT/.venv/bin/python"
 SUBMIT_PYTHON=${TOURNAMENT_SUBMIT_PYTHON:-python3}
 DIRECTORY=$(tournament_step "$SUBMIT_PYTHON" -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "$1")
 shift
-PAIR_COUNT=$(tournament_step "$SUBMIT_PYTHON" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["manifest"]["pairings"]))' "$DIRECTORY/manifest.json")
+WORK_COUNT=$(tournament_step "$SUBMIT_PYTHON" -c 'import json,sys; m=json.load(open(sys.argv[1]))["manifest"]; print(len(m["pairings"])*(len(m["seeds"]) if m.get("settings",{}).get("shardUnit")=="map" else 1))' "$DIRECTORY/manifest.json")
 # 256 stays below common array-size limits. Set ARRAY_TASKS=1770 for one pair per task.
 SHARDS=${ARRAY_TASKS:-256}
 CONCURRENT=${MAX_CONCURRENT:-20}
 [[ $SHARDS =~ ^[1-9][0-9]*$ && $CONCURRENT =~ ^[1-9][0-9]*$ ]] || { echo "Invalid array limits" >&2; exit 2; }
-if (( SHARDS > PAIR_COUNT )); then SHARDS=$PAIR_COUNT; fi
+if (( SHARDS > WORK_COUNT )); then SHARDS=$WORK_COUNT; fi
 mkdir -p -- "$DIRECTORY/slurm"
 # --export preserves optional module names and compute-node Python/Java settings.
 COMMAND=(sbatch --parsable --export=ALL --chdir="$ROOT" --array="0-$((SHARDS - 1))%$CONCURRENT"

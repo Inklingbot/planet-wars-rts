@@ -6,6 +6,7 @@ import hashlib
 from importlib.metadata import version
 import itertools
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -16,6 +17,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKER = 'games.planetwars.runners.RunGuideTournamentGameKt'
+EXPERIMENTAL_AGENTS = {'python:local-mcts'}
 
 
 def digest(data):
@@ -52,6 +54,15 @@ def games(manifest, pair=None):
                            seed=seed, p1=p1, p2=p2)
 
 
+def shard_games(manifest, selected, index, count):
+    """Map sharding keeps side-swapped games together while spreading a single matchup."""
+    unit = manifest.get('settings', {}).get('shardUnit', 'pair')
+    for ordinal, game in enumerate(games(manifest)):
+        owner = ordinal // 2 if unit == 'map' else game['pair']
+        if game['pair'] in selected and owner % count == index:
+            yield game
+
+
 def read_manifest(directory):
     envelope = load(directory / 'manifest.json')
     manifest = envelope['manifest']
@@ -73,7 +84,7 @@ def create_manifest(args):
     roster = sorted(f'{runtime}:{bot}' for runtime, ids in catalog.items() for bot in ids)
     if args.agents:
         selected = args.agents.split(',')
-        if len(selected) != len(set(selected)) or set(selected) - set(roster):
+        if len(selected) != len(set(selected)) or set(selected) - (set(roster) | EXPERIMENTAL_AGENTS):
             raise ValueError('Roster must contain unique, runtime-qualified catalog IDs')
         roster = sorted(selected)
     if len(roster) < 2:
@@ -91,6 +102,17 @@ def create_manifest(args):
                                   gameSeconds=args.game_seconds, heapMb=args.heap_mb, replay=not args.no_replay),
                     artifacts=dict(jar=digest(jar.read_bytes()), sources=source_hashes()),
                     creator=runtime_info())
+    if args.shard_unit != 'pair':
+        manifest['settings']['shardUnit'] = args.shard_unit
+    if 'python:local-mcts' in roster:
+        if (min(args.mcts_iterations, args.mcts_tree_depth) < 1 or args.mcts_rollout_depth < 0
+                or not math.isfinite(args.mcts_time_limit) or args.mcts_time_limit <= 0):
+            raise ValueError('Invalid MCTS budget: positive iterations/tree depth/time limit and nonnegative rollout depth required')
+        if args.mcts_time_limit * 1000 >= args.action_ms:
+            raise ValueError('MCTS soft deadline must be below the hard --action-ms timeout; allow margin for iteration overruns')
+        manifest['settings']['mctsConfig'] = dict(iterations=args.mcts_iterations,
+            tree_depth=args.mcts_tree_depth, rollout_depth=args.mcts_rollout_depth,
+            time_limit_seconds=args.mcts_time_limit, seed=args.mcts_seed)
     args.directory.mkdir(parents=True, exist_ok=True)
     # Exclusive creation prevents accidentally replacing a tournament's rules.
     with (args.directory / 'manifest.json').open('x', encoding='utf-8') as stream:
@@ -178,7 +200,12 @@ def play_game(args, manifest, manifest_hash, game, directory):
             ready.unlink(missing_ok=True)
             log = (directory / f'python-{slot}.log').open('w', encoding='utf-8')
             logs.append(log)
-            process = start([sys.executable, '-u', str(ROOT / 'tools/guide_python_server.py'), bot, str(ready)], directory, log)
+            command = [sys.executable, '-u', str(ROOT / 'tools/guide_python_server.py'), bot, str(ready)]
+            if bot == 'local-mcts':
+                config_path = directory / 'mcts-config.json'
+                atomic_json(config_path, settings['mctsConfig'])
+                command += ['--mcts-config', str(config_path)]
+            process = start(command, directory, log)
             processes.append(process)
             deadline = time.monotonic() + settings['startupMillis'] / 1000
             while not ready.exists():
@@ -246,11 +273,8 @@ def run(args):
     if args.shard_count <= 0 or not 0 <= args.shard_index < args.shard_count:
         raise ValueError('Invalid shard index/count')
     selected = select_pairs(args.pairs, len(manifest['pairings']))
-    selected = {i for i in selected if i % args.shard_count == args.shard_index}
     failures, executed = 0, 0
-    for game in games(manifest):
-        if game['pair'] not in selected:
-            continue
+    for game in shard_games(manifest, selected, args.shard_index, args.shard_count):
         directory = args.directory / 'games' / game['id']
         directory.mkdir(parents=True, exist_ok=True)
         with game_lock(directory / '.lock'):
@@ -336,6 +360,13 @@ def main():
     plan.add_argument('--game-seconds', type=int, default=1200)
     plan.add_argument('--heap-mb', type=int, default=1024)
     plan.add_argument('--no-replay', action='store_true')
+    plan.add_argument('--shard-unit', choices=('pair', 'map'), default='pair',
+                      help='Use map to parallelize games within a single matchup; paired seats stay together')
+    plan.add_argument('--mcts-iterations', type=int, default=128)
+    plan.add_argument('--mcts-tree-depth', type=int, default=20)
+    plan.add_argument('--mcts-rollout-depth', type=int, default=20)
+    plan.add_argument('--mcts-time-limit', type=float, default=0.2, help='Local MCTS soft seconds per decision')
+    plan.add_argument('--mcts-seed', type=int, default=42)
     worker = commands.add_parser('run', help='Execute selected unfinished games')
     worker.add_argument('directory', type=Path)
     worker.add_argument('--jar', type=Path, default=default_jar)

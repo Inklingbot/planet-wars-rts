@@ -1,5 +1,8 @@
 # Guide tournament: local pilot and Slurm
 
+For this repository's Python MCTS against Team Titans V3, see the
+[targeted MCTS matchup](mcts-vs-titans.md), including per-map cluster parallelism.
+
 The full catalog has 60 runtime-qualified entries, including aliases and intentional passive baselines. The default schedule contains 1,770 unordered pairings and 17,700 games (590 per entry). Every pairing uses the same five seeded maps; each map is reset and played with both player assignments. Map generation is repeatable; upstream random and wall-clock search policies are not guaranteed deterministic.
 
 ## Prepare once

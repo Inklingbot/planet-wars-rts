@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[4]
 SPEC = importlib.util.spec_from_file_location('guide_tournament', ROOT / 'tools/guide_tournament.py')
@@ -42,6 +43,44 @@ class GuideTournamentTest(unittest.TestCase):
         for invalid in ('-1', '8', '5-2', ''):
             with self.assertRaises(ValueError):
                 tournament.select_pairs(invalid, 8)
+
+    def test_map_shards_parallelize_one_matchup_and_keep_seat_pairs_together(self):
+        manifest = dict(pairings=[['jvm:titans3', 'python:local-mcts']], seeds=list(range(50)),
+                        settings={'shardUnit': 'map'})
+        for count in (1, 7, 50, 100):
+            buckets = [list(tournament.shard_games(manifest, {0}, i, count)) for i in range(count)]
+            combined = [game['id'] for bucket in buckets for game in bucket]
+            self.assertEqual(len(combined), 100)
+            self.assertEqual(len(set(combined)), 100)
+            for bucket in buckets:
+                for first, second in zip(bucket[::2], bucket[1::2]):
+                    self.assertEqual(first['seed'], second['seed'])
+                    self.assertEqual((first['p1'], first['p2']), (second['p2'], second['p1']))
+        legacy = self.manifest()
+        self.assertTrue(all(g['pair'] % 3 == 1 for g in tournament.shard_games(legacy, {0, 1, 2, 3}, 1, 3)))
+
+    def test_local_mcts_plan_freezes_budget_without_changing_default_catalog(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            jar = root / 'test.jar'
+            jar.write_bytes(b'test jar, never executed')
+            args = SimpleNamespace(jar=jar, directory=root / 'plan',
+                agents='python:local-mcts,jvm:titans3', games_per_pair=100, seed=42,
+                planets=10, max_ticks=2000, partial=False, action_ms=2000,
+                startup_ms=30000, game_seconds=1200, heap_mb=1024, no_replay=False,
+                shard_unit='map', mcts_iterations=128, mcts_tree_depth=20,
+                mcts_rollout_depth=20, mcts_time_limit=.2, mcts_seed=42)
+            with patch.object(tournament, 'runtime_info', return_value={}), patch.object(tournament, 'source_hashes', return_value={}):
+                tournament.create_manifest(args)
+                manifest, _ = tournament.read_manifest(args.directory)
+                self.assertEqual(manifest['roster'], ['jvm:titans3', 'python:local-mcts'])
+                self.assertEqual(manifest['settings']['mctsConfig']['time_limit_seconds'], .2)
+                self.assertEqual(manifest['settings']['shardUnit'], 'map')
+                self.assertEqual(len(list(tournament.games(manifest))), 100)
+                args.directory = root / 'invalid'
+                args.mcts_time_limit = 2.0
+                with self.assertRaisesRegex(ValueError, 'hard --action-ms'):
+                    tournament.create_manifest(args)
 
     def test_mismatched_or_unfinished_results_are_never_resume_candidates(self):
         game = next(tournament.games(self.manifest()))
